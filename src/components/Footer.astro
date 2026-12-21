@@ -1,0 +1,40 @@
+---
+import Wordmark from './Wordmark.astro';
+import { site } from '../lib/data.ts';
+
+const year = Math.max(2027, new Date().getFullYear());
+---
+
+<footer class="site-footer">
+  <div class="container inner">
+    <div class="name"><Wordmark /></div>
+    <div>{site.department}</div>
+    <div>
+      {site.university}{site.address && ` · ${site.address}`}{site.email && <> · <a href={`mailto:${site.email}`}>{site.email}</a></>}
+    </div>
+    <div class="legal">© {year} {site.name} at the {site.university}.</div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--line);
+  }
+  .inner {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-top: 32px;
+    padding-bottom: 36px;
+    font-size: var(--text-meta);
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+  .name {
+    font-size: var(--text-ui);
+  }
+  .legal {
+    margin-top: 8px;
+    font-size: var(--text-sm);
+  }
+</style>

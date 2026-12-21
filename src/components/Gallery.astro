@@ -1,0 +1,178 @@
+---
+// "Lab life": a sliding gallery of gathering photos from src/data/gallery.yaml.
+// Shows nothing until the list has a photo. Works by swipe, arrow buttons and keyboard.
+import { Image } from 'astro:assets';
+import SectionLabel from './SectionLabel.astro';
+import { gallery } from '../lib/data.ts';
+import { asset } from '../lib/images.ts';
+
+const photos = gallery.map((p) => ({ ...p, src: asset('gallery', p.image) }));
+const many = photos.length > 1;
+---
+
+{photos.length > 0 && (
+  <section class="gallery" data-gallery aria-roledescription="carousel" aria-label="Lab life photos">
+    <SectionLabel spaced>Lab life</SectionLabel>
+    <div class="track" data-track tabindex="0">
+      {photos.map((p, i) => (
+        <figure data-caption={p.caption} aria-label={`Photo ${i + 1} of ${photos.length}`}>
+          <Image src={p.src} alt={p.alt} widths={[640, 1080, 1600]} sizes="(min-width: 1080px) 1032px, 100vw" loading={i === 0 ? 'eager' : 'lazy'} />
+        </figure>
+      ))}
+    </div>
+    <div class="controls">
+      {many && (
+        <button type="button" data-step="-1" aria-label="Previous photo">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M15 9 H3 M7.5 4.5 L3 9 L7.5 13.5" /></svg>
+        </button>
+      )}
+      <div class="status">
+        {many && (
+          <>
+            <div class="dots" aria-hidden="true">
+              {photos.map((_, i) => <span class:list={{ on: i === 0 }} />)}
+            </div>
+            <span class="count" data-count>1 / {photos.length}</span>
+          </>
+        )}
+        <span data-caption-out aria-live="polite">{photos[0].caption}</span>
+      </div>
+      {many && (
+        <button type="button" data-step="1" aria-label="Next photo">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M3 9 H15 M10.5 4.5 L15 9 L10.5 13.5" /></svg>
+        </button>
+      )}
+    </div>
+  </section>
+)}
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((root) => {
+    const track = root.querySelector<HTMLElement>('[data-track]')!;
+    const slides = [...track.querySelectorAll<HTMLElement>('figure')];
+    const dots = [...root.querySelectorAll<HTMLElement>('.dots span')];
+    const count = root.querySelector<HTMLElement>('[data-count]');
+    const caption = root.querySelector<HTMLElement>('[data-caption-out]')!;
+    let index = 0;
+    let moving = 0; // timer id while a button-driven slide is in progress
+
+    const show = (i: number) => {
+      index = i;
+      dots.forEach((dot, k) => dot.classList.toggle('on', k === i));
+      if (count) count.textContent = `${i + 1} / ${slides.length}`;
+      caption.textContent = slides[i].dataset.caption ?? '';
+    };
+    const go = (i: number) => {
+      const next = (i + slides.length) % slides.length;
+      const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      show(next);
+      window.clearTimeout(moving);
+      moving = window.setTimeout(() => (moving = 0), 900);
+      track.scrollTo({ left: next * track.clientWidth, behavior: smooth ? 'smooth' : 'auto' });
+    };
+
+    // Swiping or scrolling by hand: follow along, unless a button press is still sliding.
+    track.addEventListener('scroll', () => {
+      if (moving) return;
+      const i = Math.round(track.scrollLeft / track.clientWidth);
+      if (i !== index && slides[i]) show(i);
+    });
+    root.querySelectorAll<HTMLElement>('[data-step]').forEach((button) => {
+      button.addEventListener('click', () => go(index + Number(button.dataset.step)));
+    });
+    track.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') go(index - 1);
+      if (event.key === 'ArrowRight') go(index + 1);
+    });
+  });
+</script>
+
+<style>
+  .track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-l);
+  }
+  .track::-webkit-scrollbar {
+    display: none;
+  }
+  figure {
+    flex: none;
+    width: 100%;
+    margin: 0;
+    scroll-snap-align: start;
+    line-height: 0;
+    background: var(--placeholder);
+  }
+  figure :global(img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+  .controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 16px;
+    min-height: 48px;
+  }
+  button {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  button:hover {
+    border-color: var(--ink);
+  }
+  button svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .status {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px 14px;
+    font-size: var(--text-meta);
+    color: var(--ink-2);
+    text-align: center;
+  }
+  .dots {
+    display: flex;
+    gap: 8px;
+  }
+  .dots span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--dot-idle);
+  }
+  .dots span.on {
+    background: var(--accent);
+  }
+  .count {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    color: var(--ink-3);
+  }
+</style>

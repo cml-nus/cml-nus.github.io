@@ -1,0 +1,31 @@
+# People shown on /team/. Current members are ordered by role, then by their order here.
+# How to add someone: see AGENTS.md, section "Add a team member".
+#
+# Fields:
+#   id        lowercase-with-hyphens, unique
+#   name      full name as the person wants it shown
+#   role      one of: Principal Investigator, Postdoctoral Researcher, PhD Student,
+#             Master's Student, Research Engineer, Research Assistant,
+#             Visiting Researcher, Undergraduate Researcher
+#   note      optional short line, e.g. "2027 – Present"
+#   photo     optional file name in src/assets/team/ (square, at least 500 px)
+#   email, website, linkedin   optional: an icon appears only for the ones given
+#   alumni    optional, true moves the person to the alumni list
+
+- id: yijiang-huang
+  name: "Yijiang Huang"
+  role: "Principal Investigator"
+  note: "Asst. Prof., NUS CEE"
+  photo: yijiang-huang.jpg
+  email: "huang@hey.com"
+  website: "https://yijiangh.github.io/"
+
+# Template for the next member: remove the "# " in front of each line and fill it in.
+# - id: firstname-lastname
+#   name: "Firstname Lastname"
+#   role: "PhD Student"
+#   note: "2027 – Present"
+#   photo: firstname-lastname.jpg
+#   email: "name@u.nus.edu"
+#   website: "https://example.org/"
+#   linkedin: "https://www.linkedin.com/in/handle/"

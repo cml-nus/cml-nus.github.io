@@ -1,0 +1,88 @@
+/* Page basics and the few layout helpers shared by every page. Uses tokens only. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--surface);
+}
+
+a {
+  color: var(--link);
+}
+a:hover {
+  color: var(--link-hover);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+img {
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+/* Centred column used by header, footer and every page section */
+.container {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding-left: var(--page-pad);
+  padding-right: var(--page-pad);
+}
+
+/* Standard page body: title on top, content below */
+.page {
+  padding-top: 56px;
+  padding-bottom: 96px;
+}
+.page-title {
+  margin-bottom: 40px;
+  font-size: var(--text-h1);
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.page-title.tight {
+  margin-bottom: 12px;
+}
+.page-note {
+  margin-bottom: 40px;
+  font-size: var(--text-meta);
+  color: var(--ink-2);
+}
+
+.skip-link {
+  position: absolute;
+  left: 8px;
+  top: -80px;
+  z-index: 10;
+  padding: 10px 14px;
+  border-radius: var(--radius-s);
+  background: var(--ink);
+  color: var(--surface);
+  font-size: var(--text-meta);
+}
+.skip-link:focus {
+  top: 8px;
+  color: var(--surface);
+}

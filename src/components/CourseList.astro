@@ -1,0 +1,47 @@
+---
+import { courses } from '../lib/data.ts';
+---
+
+{courses.length === 0 ? (
+  <p class="empty">No courses are listed yet.</p>
+) : (
+  <div class="courses">
+    {courses.map((c) => (
+      <article>
+        <div class="term">{[c.code, c.term].filter(Boolean).join(' · ')}</div>
+        <h2>{c.url ? <a href={c.url}>{c.title}</a> : c.title}</h2>
+        {c.description && <p>{c.description}</p>}
+      </article>
+    ))}
+  </div>
+)}
+
+<style>
+  .courses {
+    max-width: var(--prose-max);
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  article {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .term {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    color: var(--ink-3);
+  }
+  h2 {
+    font-size: var(--text-lead);
+    line-height: 1.35;
+    font-weight: 600;
+  }
+  p,
+  .empty {
+    font-size: var(--text-ui);
+    line-height: 1.55;
+    color: var(--ink-2);
+  }
+</style>

@@ -1,0 +1,47 @@
+---
+import PersonCard from './PersonCard.astro';
+import JoinCard from './JoinCard.astro';
+import SectionLabel from './SectionLabel.astro';
+import { currentMembers, alumni } from '../lib/data.ts';
+---
+
+<div class="grid">
+  {currentMembers.map((member) => <PersonCard member={member} />)}
+  <JoinCard />
+</div>
+
+{alumni.length > 0 && (
+  <>
+    <SectionLabel spaced>Alumni</SectionLabel>
+    <ul class="alumni">
+      {alumni.map((a) => (
+        <li>
+          {a.website ? <a href={a.website}>{a.name}</a> : a.name}
+          <span>{[a.role, a.note].filter(Boolean).join(', ')}</span>
+        </li>
+      ))}
+    </ul>
+  </>
+)}
+
+<style>
+  .grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 36px 24px;
+  }
+  .alumni {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: var(--text-ui);
+  }
+  .alumni span {
+    margin-left: 8px;
+    font-size: var(--text-meta);
+    color: var(--ink-2);
+  }
+</style>

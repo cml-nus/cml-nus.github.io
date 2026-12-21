@@ -1,0 +1,33 @@
+---
+// Home: banner, then the lab's introduction. Edit the wording below; the layout lives in components.
+import Page from '../layouts/Page.astro';
+import Hero from '../components/Hero.astro';
+import Prose from '../components/Prose.astro';
+import { url } from '../lib/url.ts';
+---
+
+<Page home>
+  <Hero />
+  <section class="container page">
+    <Prose>
+      <p>
+        The <strong>Constructive Machines Lab</strong> (CML) is a research group within the
+        <a href="https://cde.nus.edu.sg/cee/">Department of Civil and Environmental Engineering</a> at the
+        <a href="https://nus.edu.sg/">National University of Singapore</a>. CML is led by
+        <a href={url('/team/')}>Asst. Prof. Yijiang Huang</a>.
+      </p>
+      <p>
+        We are interested in the relationship between designs and the process of building them. To this end, we build
+        intelligent robot systems to simulate, quantify, and augment the design and construction processes. Our work
+        integrates <strong>automated planning</strong>, <strong>physics simulation</strong>, and
+        <strong>computational design</strong> in a forward–backward loop between design and robotic construction. In
+        the forward direction, planning algorithms enable robots to autonomously build architectural structures across
+        scales. In the backward direction, insights from planning and execution inform and enhance how we design.
+      </p>
+      <p>
+        To learn more about our work, please take a look at our <a href={url('/publications/')}>publications</a>. We
+        are grateful for support from the Swiss National Science Foundation.
+      </p>
+    </Prose>
+  </section>
+</Page>

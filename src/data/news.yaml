@@ -1,0 +1,18 @@
+# News cards shown on /news/, sorted by date (newest first) automatically.
+# date: "2027", "2027-01" or "2027-01-15", always in quotes.
+# How to add one: see AGENTS.md, section "Add a news item".
+
+- id: lab-opens
+  date: "2027-01"
+  title: "Constructive Machines Lab opens at NUS"
+  body: "Yijiang Huang joins the Department of Civil and Environmental Engineering as Assistant Professor and Presidential Young Professor. We are recruiting fully funded PhD students and postdoctoral researchers."
+
+- id: scaffolding-robarch
+  date: "2026"
+  title: "Robot-friendly scaffolding at RobArch 2026"
+  body: "Our scaffolding system with passive error correction, built on tapered screw connectors, is published in Construction Robotics."
+
+- id: fabrica-best-paper
+  date: "2025"
+  title: "Fabrica wins the Best Paper Award at CoRL 2025"
+  body: "Fabrica plans and learns dual-arm assembly of general multi-part objects."

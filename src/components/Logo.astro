@@ -1,0 +1,46 @@
+---
+// The lattice mark. With `animate`, the bars are placed one by one on page load.
+import { BARS, ACCENT_BAR } from '../lib/logo.ts';
+
+interface Props {
+  size: number;
+  animate?: boolean;
+}
+const { size, animate = false } = Astro.props;
+---
+
+<svg class:list={['logo', { animate }]} aria-hidden="true" viewBox="0 0 100 100" width={size} height={size}>
+  {BARS.map((b) => <line class="bar" pathLength="1" x1={b.x1} y1={b.y1} x2={b.x2} y2={b.y2} style={`--delay: ${b.delay}s; --alpha: ${b.alpha}`} />)}
+  <line class="bar accent" pathLength="1" x1={ACCENT_BAR.x1} y1={ACCENT_BAR.y1} x2={ACCENT_BAR.x2} y2={ACCENT_BAR.y2} style={`--delay: ${ACCENT_BAR.delay}s`} />
+</svg>
+
+<style>
+  .logo {
+    display: block;
+  }
+  .bar {
+    stroke: var(--ink);
+    stroke-width: 4.5;
+    stroke-linecap: round;
+    opacity: var(--alpha, 1);
+  }
+  .bar.accent {
+    stroke: var(--accent);
+  }
+  .animate .bar {
+    stroke-dasharray: 1;
+    animation: place 0.45s ease-out both;
+    animation-delay: var(--delay);
+  }
+  @keyframes place {
+    from {
+      stroke-dashoffset: 1;
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .animate .bar {
+      animation: none;
+    }
+  }
+</style>

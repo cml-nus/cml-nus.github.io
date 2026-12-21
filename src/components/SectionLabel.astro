@@ -1,0 +1,36 @@
+---
+// Small monospace heading followed by a hairline, e.g. the year labels on Publications.
+interface Props {
+  spaced?: boolean;
+}
+const { spaced = false } = Astro.props;
+---
+
+<div class:list={['label', { spaced }]}>
+  <h2><slot /></h2>
+  <div class="rule"></div>
+</div>
+
+<style>
+  .label {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0 0 28px;
+  }
+  .label.spaced {
+    margin-top: 72px;
+  }
+  h2 {
+    font-family: var(--font-mono);
+    font-size: var(--text-ui);
+    font-weight: 500;
+    color: var(--ink-3);
+    white-space: nowrap;
+  }
+  .rule {
+    flex: 1 1 0;
+    height: 1px;
+    background: var(--line);
+  }
+</style>

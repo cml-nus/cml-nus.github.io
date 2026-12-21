@@ -1,0 +1,13 @@
+---
+// Courses: entries come from src/data/courses.yaml. The menu links here once there is one.
+import Page from '../layouts/Page.astro';
+import CourseList from '../components/CourseList.astro';
+import { site } from '../lib/data.ts';
+---
+
+<Page title="Courses" current="courses" description={`Courses taught by the ${site.name}.`}>
+  <section class="container page">
+    <h1 class="page-title">Courses</h1>
+    <CourseList />
+  </section>
+</Page>

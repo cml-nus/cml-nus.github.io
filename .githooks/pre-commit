@@ -1,0 +1,3 @@
+#!/bin/sh
+# Quick data and style checks before every commit. The full check runs on GitHub.
+npm run --silent check:fast

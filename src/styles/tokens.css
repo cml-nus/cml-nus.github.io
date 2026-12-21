@@ -1,0 +1,57 @@
+/*
+ * Design tokens: the ONLY file where colours, fonts, type sizes and core measures are defined.
+ * Everything else refers to these with var(--name). `npm run check` rejects raw values elsewhere.
+ * Changing a value here changes the whole site, so changes need the PI's sign-off (see AGENTS.md).
+ */
+:root {
+  /* Colour: ink and the logo's cyan */
+  --ink: #141413;
+  --ink-2: #55554f;
+  --ink-3: #6b6b64;
+  --accent: #0891b2;
+  --link: #0e7490;
+  --link-hover: #155e75;
+
+  /* Colour: surfaces and lines */
+  --surface: #ffffff;
+  --band: #f5f5f3;
+  --band-dot: #dcdcd6;
+  --placeholder: #ecece8;
+  --line: #e4e4df;
+  --line-strong: #d9d9d4;
+  --line-dashed: #b9b9b2;
+  --dot-idle: #c9c9c3;
+
+  /* Colour: award tag */
+  --award-bg: #fdf0c4;
+  --award-ink: #5c4300;
+
+  /* Colour: mascot (palette A, "Amber") and its holiday extras */
+  --mascot-head: #f2b544;
+  --mascot-body: var(--accent);
+  --mascot-tail: var(--ink);
+  --mascot-eye: #ffffff;
+  --festive-red: #c8102e;
+
+  /* Type */
+  --font-sans: 'Inter Variable', Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --text-xs: 0.75rem; /* 12 */
+  --text-sm: 0.8125rem; /* 13 */
+  --text-meta: 0.875rem; /* 14 */
+  --text-ui: 0.9375rem; /* 15 */
+  --text-base: 1rem; /* 16 */
+  --text-brand: 1.0625rem; /* 17 */
+  --text-lead: 1.125rem; /* 18 */
+  --text-h1: 2.25rem; /* 36 */
+  --text-hero: clamp(1.875rem, 4.2vw, 3rem); /* 30 to 48 */
+
+  /* Measures */
+  --page-max: 1080px;
+  --page-pad: 24px;
+  --prose-max: 760px;
+  --radius-s: 6px;
+  --radius-m: 8px;
+  --radius-l: 12px;
+  --tap: 44px; /* smallest clickable size */
+}

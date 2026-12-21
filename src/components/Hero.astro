@@ -1,0 +1,73 @@
+---
+// Home page banner: the large logo assembles itself next to the lab's one-line mission.
+import Logo from './Logo.astro';
+import { site } from '../lib/data.ts';
+---
+
+<section class="hero">
+  <div class="container row">
+    <div class="mark">
+      <button type="button" data-replay="click" aria-label="Replay the logo assembly">
+        <Logo size={232} animate />
+      </button>
+      <div class="caption">19 bars, placed in order.<br />Click the lattice to replay.</div>
+    </div>
+    <p class="tagline">{site.tagline}</p>
+  </div>
+</section>
+
+<style>
+  .hero {
+    background-color: var(--band);
+    background-image: radial-gradient(var(--band-dot) 1px, transparent 1px);
+    background-size: 16px 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 32px 56px;
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+  .mark {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  button {
+    display: block;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .caption {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: 1.5;
+    color: var(--ink-3);
+  }
+  .tagline {
+    flex: 999 1 420px;
+    min-width: 0;
+    text-align: right;
+    font-size: var(--text-hero);
+    line-height: 1.2;
+    font-weight: 300;
+    font-style: italic;
+    letter-spacing: -0.01em;
+    color: var(--accent);
+  }
+  @media (max-width: 760px) {
+    .mark :global(svg) {
+      width: 160px;
+      height: 160px;
+    }
+    .tagline {
+      text-align: left;
+    }
+  }
+</style>

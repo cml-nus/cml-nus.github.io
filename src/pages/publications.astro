@@ -1,0 +1,17 @@
+---
+// Publications: the list comes from src/data/publications.yaml.
+import Page from '../layouts/Page.astro';
+import PublicationList from '../components/PublicationList.astro';
+import { site } from '../lib/data.ts';
+---
+
+<Page title="Publications" current="publications" description={`Papers from the ${site.name}.`}>
+  <section class="container page">
+    <h1 class="page-title tight">Publications</h1>
+    <p class="page-note">
+      * indicates that authors contributed equally.
+      {site.scholarUrl && <>Also on <a href={site.scholarUrl}>Google Scholar</a>.</>}
+    </p>
+    <PublicationList />
+  </section>
+</Page>

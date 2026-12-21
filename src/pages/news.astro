@@ -1,0 +1,13 @@
+---
+// News: cards come from src/data/news.yaml.
+import Page from '../layouts/Page.astro';
+import NewsList from '../components/NewsList.astro';
+import { site } from '../lib/data.ts';
+---
+
+<Page title="News" current="news" description={`News from the ${site.name}.`}>
+  <section class="container page">
+    <h1 class="page-title">News</h1>
+    <NewsList />
+  </section>
+</Page>

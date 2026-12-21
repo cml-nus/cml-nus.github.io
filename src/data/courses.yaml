@@ -1,0 +1,9 @@
+# Courses shown on /courses/. The "Courses" item appears in the menu as soon as this list has one course.
+#
+# - id: ce5xxx-2027
+#   code: "CE5XXX"
+#   title: "Course title"
+#   term: "Semester 1, AY2027/28"
+#   description: "One or two sentences."
+#   url: "https://example.org/"
+[]

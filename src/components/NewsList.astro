@@ -1,0 +1,51 @@
+---
+import { newsSorted, formatDate } from '../lib/data.ts';
+---
+
+<div class="cards">
+  {newsSorted.map((item) => (
+    <article>
+      <div class="date">{formatDate(item.date)}</div>
+      <h2>{item.title}</h2>
+      <p>{item.body}</p>
+      {item.link && <a href={item.link.url}>{item.link.label}</a>}
+    </article>
+  ))}
+</div>
+
+<style>
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  article {
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-m);
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .date {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    color: var(--ink-3);
+  }
+  h2 {
+    font-size: var(--text-lead);
+    line-height: 1.35;
+    font-weight: 600;
+  }
+  p {
+    font-size: var(--text-ui);
+    line-height: 1.55;
+    color: var(--ink-2);
+  }
+  a {
+    font-size: var(--text-meta);
+    font-weight: 500;
+  }
+</style>

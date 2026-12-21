@@ -1,0 +1,15 @@
+---
+// Team: people come from src/data/team.yaml, gathering photos from src/data/gallery.yaml.
+import Page from '../layouts/Page.astro';
+import TeamGrid from '../components/TeamGrid.astro';
+import Gallery from '../components/Gallery.astro';
+import { site } from '../lib/data.ts';
+---
+
+<Page title="Team" current="team" description={`The people of the ${site.name}.`}>
+  <section class="container page">
+    <h1 class="page-title">Team</h1>
+    <TeamGrid />
+    <Gallery />
+  </section>
+</Page>

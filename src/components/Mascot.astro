@@ -1,0 +1,93 @@
+---
+// The lab mascot. It dresses up by itself: a spider-web head around Halloween
+// (20 Oct to 1 Nov) and a Santa hat in December (10 to 31 Dec).
+// To add an occasion: draw its group below, add a CSS rule, and add its dates to the script.
+---
+
+<svg class="mascot" data-mascot data-occasion="everyday" viewBox="0 -24 160 164" role="img" aria-label="The lab mascot">
+  <g class="web">
+    <path class="web-rim" d="M6 66 A62 62 0 0 1 130 66 Z"></path>
+    <path class="web-thread" d="M68 66 L121.7 35 M68 66 L99 12.3 M68 66 L68 4 M68 66 L37 12.3 M68 66 L14.3 35"></path>
+    <polyline class="web-thread" points="104,66 99.2,48 86,34.8 68,30 50,34.8 36.8,48 32,66"></polyline>
+    <circle class="web-eye" cx="52" cy="47" r="7.5"></circle>
+    <circle class="web-eye" cx="84" cy="47" r="7.5"></circle>
+  </g>
+  <g class="face">
+    <path class="head" d="M6 66 A62 62 0 0 1 130 66 L75 66 L68 54 L61 66 Z"></path>
+    <circle class="eye" cx="42" cy="43" r="8"></circle>
+    <circle class="eye" cx="93" cy="43" r="8"></circle>
+  </g>
+  <g class="hat">
+    <path class="hat-cap" d="M28 17 C40 -14 84 -24 124 0 C108 0 104 9 108 17 Z"></path>
+    <rect class="hat-trim" x="20" y="13" width="96" height="13" rx="6.5"></rect>
+    <circle class="hat-trim" cx="126" cy="2" r="7.5"></circle>
+  </g>
+  <path class="body" d="M6 75 H130 V135 H112 L106 126 L100 135 H36 L30 126 L24 135 H6 Z"></path>
+  <polygon class="tail" points="137,107 137,135 153,135"></polygon>
+</svg>
+<script is:inline>
+  (() => {
+    const now = new Date();
+    const m = now.getMonth() + 1;
+    const d = now.getDate();
+    let occasion = 'everyday';
+    if ((m === 10 && d >= 20) || (m === 11 && d === 1)) occasion = 'halloween';
+    else if (m === 12 && d >= 10) occasion = 'christmas';
+    document.querySelectorAll('[data-mascot]').forEach((el) => el.setAttribute('data-occasion', occasion));
+  })();
+</script>
+
+<style>
+  .mascot {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .head {
+    fill: var(--mascot-head);
+  }
+  .eye {
+    fill: var(--mascot-eye);
+  }
+  .body {
+    fill: var(--mascot-body);
+  }
+  .tail {
+    fill: var(--mascot-tail);
+  }
+  .web,
+  .hat {
+    display: none;
+  }
+  [data-occasion='halloween'] .web,
+  [data-occasion='christmas'] .hat {
+    display: inline;
+  }
+  [data-occasion='halloween'] .face {
+    display: none;
+  }
+  .web-rim,
+  .web-thread {
+    fill: none;
+    stroke: var(--ink);
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+  .web-rim {
+    stroke-width: 5;
+  }
+  .web-thread {
+    stroke-width: 3;
+  }
+  .web-eye {
+    fill: var(--ink);
+  }
+  .hat-cap {
+    fill: var(--festive-red);
+  }
+  .hat-trim {
+    fill: var(--mascot-eye);
+    stroke: var(--line-strong);
+    stroke-width: 1;
+  }
+</style>

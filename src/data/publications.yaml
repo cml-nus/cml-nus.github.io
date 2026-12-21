@@ -1,0 +1,318 @@
+# Publications shown on /publications/, newest first.
+# Within one year, papers appear in the order they are listed here.
+# How to add one: see AGENTS.md, section "Add a publication".
+
+- id: leung2026scaffolding
+  year: 2026
+  title: "A robot-friendly scaffolding system with passive error correction using tapered screw connectors"
+  authors: ["Pok Yin Victor Leung*", "Yijiang Huang*", "Yen-Ting Liu", "Jakob Genhart", "Zihao Li", "Caelan Garrett", "Stelian Coros"]
+  venue: "Construction Robotics, 2026. Presented at RobArch 2026"
+  image: leung2026scaffolding.jpg
+  imageAlt: "A mobile robot arm assembling a scaffolding structure"
+  links:
+    - { label: "Project Page", url: "https://yijiangh.github.io/robot-friendly-scaffolding/" }
+    - { label: "PDF", url: "https://yijiangh.github.io/robot-friendly-scaffolding/static/paper/robarch2026_robotic_scaffolding_v2_highres_camready.pdf" }
+    - { label: "DOI", url: "https://doi.org/10.1007/s41693-026-00191-3" }
+
+- id: tian2025fabrica
+  year: 2025
+  title: "Fabrica: Dual-Arm Assembly of General Multi-Part Objects via Integrated Planning and Learning"
+  authors: ["Yunsheng Tian", "Joshua Jacob", "Yijiang Huang", "Jialiang Zhao", "Edward Gu", "Pingchuan Ma", "Annan Zhang", "Farhad Javid", "Branden Romero", "Sachin Chitta", "Shinjiro Sueda", "Hui Li", "Wojciech Matusik"]
+  venue: "Conference on Robot Learning (CoRL) 2025"
+  award: "Best Paper Award"
+  image: tian2025fabrica.jpg
+  imageAlt: "Grid of dual-arm robots assembling multi-part objects"
+  links:
+    - { label: "Project Page", url: "https://fabrica.csail.mit.edu/" }
+    - { label: "PDF", url: "https://fabrica.csail.mit.edu/static/pdf/paper.pdf" }
+    - { label: "Code", url: "https://github.com/yunshengtian/Fabrica" }
+    - { label: "Video", url: "https://fabrica.csail.mit.edu/static/videos/video_main.mp4" }
+    - { label: "Talk", url: "https://www.youtube.com/live/rh2oxU1MCb0?t=21118s/" }
+
+- id: li2025tapom
+  year: 2025
+  title: "TAPOM: Task-Space Topology-Guided Motion Planning for Manipulating Elongated Object in Cluttered Environments"
+  authors: ["Zihao Li", "Yiming Zhu", "Zhe Zhong", "Qinyuan Ren", "Yijiang Huang"]
+  venue: "arXiv 2511.05052"
+  image: li2025tapom.jpg
+  imageAlt: "A mobile manipulator moving a long object through cluttered structures"
+  links:
+    - { label: "PDF", url: "https://arxiv.org/pdf/2511.05052" }
+
+- id: huang2025multi
+  year: 2025
+  title: "Computational design and fabrication of reusable multi-tangent bar structures"
+  authors: ["Yijiang Huang*", "Ziqi Wang*", "Yi-Hsiu Hung", "Chenming Jiang", "Aurèle Gheyselinck", "Stelian Coros"]
+  venue: "Computer-Aided Design, 2025"
+  image: huang2025multi.jpg
+  imageAlt: "Two bar structures built from the same kit of bars and couplers"
+  links:
+    - { label: "PDF", url: "https://yijiangh.github.io/papers/2025_CADJ_multi_tangent.pdf" }
+    - { label: "DOI", url: "https://doi.org/10.1016/j.cad.2025.103907" }
+    - { label: "Code", url: "https://github.com/KIKI007/Scaffold" }
+
+- id: leung2025validation
+  year: 2025
+  title: "Design Validation and Conflict Resolution for Robotic Fabrication: A Multi-Stage Framework for Complex and Non-Repetitive Processes"
+  authors: ["Pok Yin Victor Leung", "Yijiang Huang"]
+  venue: "Proceedings of CAAD Futures 2025, Hong Kong"
+  award: "Best Paper Award, 2nd runner-up"
+  image: leung2025validation.jpg
+  imageAlt: "A robotically fabricated timber structure"
+  links:
+    - { label: "PDF", url: "https://yijiangh.github.io/papers/2025_CAAD_validation.pdf" }
+    - { label: "DOI", url: "https://doi.org/10.25442/hku.29364860" }
+
+- id: lee2025differentiable
+  year: 2025
+  title: "A differentiable structural analysis framework for high-performance design optimization"
+  authors: ["Keith J. Lee", "Yijiang Huang", "Caitlin Mueller"]
+  venue: "Structures, 2025"
+  image: lee2025differentiable.jpg
+  imageAlt: "A structure from a differentiable structural analysis framework"
+  links:
+    - { label: "PDF", url: "https://www.arxiv.org/pdf/2409.09247" }
+    - { label: "DOI", url: "https://www.sciencedirect.com/science/article/pii/S2352012425011063?via%3Dihub" }
+    - { label: "Code", url: "https://github.com/keithjlee/AsapOptim.jl" }
+
+- id: zeng2025budget
+  year: 2025
+  title: "Budget-optimal multi-robot layout design for box sorting"
+  authors: ["Peiyu Zeng*", "Yijiang Huang*", "Simon Huber", "Stelian Coros"]
+  venue: "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS) 2025, Hangzhou, China"
+  image: zeng2025budget.jpg
+  links:
+    - { label: "PDF", url: "https://arxiv.org/pdf/2412.11281" }
+    - { label: "DOI", url: "https://ieeexplore.ieee.org/document/11246555" }
+    - { label: "Code", url: "https://github.com/yijiangh/sequence_dse" }
+    - { label: "Video", url: "https://www.youtube.com/watch?v=W8xWlnaLUxA" }
+
+- id: huang2024constructability
+  year: 2024
+  title: "Constructability-driven design of frame structures with state-space search methods"
+  authors: ["Yijiang Huang", "Caelan Garrett", "Caitlin Mueller"]
+  venue: "Automation in Construction, 2024"
+  image: huang2024constructability.jpg
+  links:
+    - { label: "PDF", url: "https://yijiangh.github.io/papers/2024_AIC_seq-dse.pdf" }
+    - { label: "DOI", url: "https://doi.org/10.1016/j.autcon.2024.105711" }
+    - { label: "Code", url: "https://github.com/yijiangh/sequence_dse" }
+
+- id: jiang2024computational
+  year: 2024
+  title: "Computational Design and AR-assisted Assembly of Infinitely Reusable Temporary Structures"
+  authors: ["Chenming Jiang", "Yi-Hsiu Hung", "Ziqi Wang", "Yijiang Huang", "Aurele L. Gheyselinck", "Petrus Aejmelaeus-Lindstrom"]
+  venue: "Proceedings of International Association for Shell and Spatial Structures (IASS) 2024"
+  image: jiang2024computational.jpg
+  links:
+    - { label: "PDF", url: "https://yijiangh.github.io/papers/2024_IASS_inf_reuse.pdf" }
+    - { label: "IASS port", url: "https://www.ingentaconnect.com/content/iass/piass/2024/00002024/00000012/art00031" }
+
+- id: leung2024robarch
+  year: 2024
+  title: "Planning Non-repetitive Robotic Assembly Processes with Task and Motion Planning (TAMP)"
+  authors: ["Pok Yin Victor Leung", "Yijiang Huang", "Caelan Garrett", "Fabio Gramazio", "Matthias Kohler"]
+  venue: "ROB|ARCH 2024 - Robotic Fabrication in Architecture, Art and Design, Springer, 2026"
+  image: leung2024robarch.jpg
+  links:
+    - { label: "PDF", url: "https://link.springer.com/content/pdf/10.1007/978-3-032-22607-5_2.pdf" }
+    - { label: "DOI", url: "https://link.springer.com/chapter/10.1007/978-3-032-22607-5_2" }
+    - { label: "Code", url: "https://github.com/yck011522/robarch_pddl" }
+
+- id: doshi2023hand
+  year: 2023
+  title: "On Hand-Held Grippers and the Morphological Gap in Human Manipulation Demonstration"
+  authors: ["Kiran Doshi", "Yijiang Huang", "Stelian Coros"]
+  venue: "arXiv 2311.01832"
+  image: doshi2023hand.jpg
+  links:
+    - { label: "PDF", url: "http://arxiv.org/abs/2311.01832" }
+    - { label: "Video", url: "https://youtube.com/playlist?list=PLvom4vstj7Pc5HGb1E1f0uO220QGQIgqc&si=HeNNhdZLWjixqHpK" }
+
+- id: tarek2022deflation
+  year: 2022
+  title: "General deflation for finding multiple local optima in non-convex optimization"
+  authors: ["Mohamed Tarek", "Yijiang Huang"]
+  venue: "arXiv 2201.11926"
+  image: tarek2022deflation.jpg
+  links:
+    - { label: "PDF", url: "https://yijiangh.github.io/papers/Deflation_preprint.pdf" }
+    - { label: "Code", url: "https://github.com/JuliaTopOpt/deflation_examples" }
+
+- id: wang2023temporal
+  year: 2023
+  title: "A Temporal Coherent Topology Optimization Approach for Assembly Planning of Bespoke Frame Structures"
+  authors: ["Ziqi Wang", "Florian Kennel-Maushart", "Yijiang Huang", "Bernhard Thomaszewski", "Stelian Coros"]
+  venue: "ACM Transactions on Graphics (TOG), 2023"
+  image: wang2023temporal.jpg
+  links:
+    - { label: "PDF", url: "https://yijiangh.github.io/papers/SeqTO2023.pdf" }
+    - { label: "DOI", url: "https://doi.org/10.1145/3592102" }
+    - { label: "Supplementary", url: "https://yijiangh.github.io/papers/SeqTO2023_supplementary.pdf" }
+    - { label: "Video", url: "https://youtu.be/VTFGXlluv04" }
+    - { label: "AR/Robot video", url: "https://youtu.be/HRmducDM7ws" }
+
+- id: tanadini2022cantibox
+  year: 2022
+  title: "The CantiBox - Robotic Assembly of Interweaving Timber Linear Elements Using Bespoke Interlocking Timber-to-Timber Connections"
+  authors: ["Davide Tanadini", "Giulia Boller", "Pok Yin Leung", "Yijiang Huang", "Pierluigi D'Acunto"]
+  venue: "Proceedings of ACADIA 2022"
+  image: tanadini2022cantibox.jpg
+  links:
+    - { label: "PDF", url: "https://yijiangh.github.io/papers/2022_acadia_cantibox.pdf" }
+    - { label: "DOI", url: "https://www.research-collection.ethz.ch/handle/20.500.11850/594572" }
+
+- id: chen2022coop
+  year: 2022
+  title: "Cooperative Task and Motion Planning for Multi-Arm Assembly Systems"
+  authors: ["Jingkai Chen", "Jiaoyang Li*", "Yijiang Huang*", "Caelan Garrett", "Dawei Sun", "Chuchu Fan", "Andreas Hofmann", "Caitlin Mueller", "Sven Koenig", "Brian C. Williams"]
+  venue: "arXiv 2203.02475"
+  image: chen2022coop.jpg
+  links:
+    - { label: "arXiv:2203.02475", url: "https://arxiv.org/pdf/2203.02475.pdf" }
+    - { label: "Video demo", url: "https://youtube.com/playlist?list=PLPE70_UHUxDJhtmm7cL69fGMerDTnTZJj" }
+
+- id: huang2021analog
+  year: 2021
+  title: "The new analog: A protocol for linking design and construction intent with algorithmic planning for robotic assembly of complex structures"
+  authors: ["Yijiang Huang", "Pok Yin Victor Leung", "Caelan Garrett", "Fabio Gramazio", "Matthias Kohler", "Caitlin Mueller"]
+  venue: "ACM Symposium on Computational Fabrication, 2021"
+  image: huang2021analog.jpg
+  links:
+    - { label: "PDF", url: "https://yijiangh.github.io/papers/Timber_Assembly_SCF2021.pdf" }
+    - { label: "Code", url: "https://github.com/gramaziokohler/integral_timber_joints" }
+
+- id: huang2021circular
+  year: 2021
+  title: "Algorithmic circular design with reused structural elements: Method and Tool"
+  authors: ["Yijiang Huang", "Latifa Alkhayat", "Catherine De Wolf", "Caitlin T. Mueller"]
+  venue: "International FIB symposium of Conceptual Design of Structures, 2021"
+  image: huang2021circular.jpg
+  links:
+    - { label: "PDF", url: "https://yijiangh.github.io/papers/circular_dome_2021.pdf" }
+    - { label: "fib port", url: "https://www.fib-international.org/publications/fib-proceedings/i-fib-i-conceptual-design-of-structures-solothurn-2021-proceedings-em-pdf-em-detail.html" }
+    - { label: "Code", url: "https://github.com/yijiangh/algorithmic_circular_design" }
+
+- id: huang2021barassembly
+  year: 2021
+  title: "Robotic additive construction of bar structures: Unified sequence and motion planning"
+  authors: ["Yijiang Huang", "Caelan R. Garrett", "Ian Ting", "Stefana Parascho", "Caitlin T. Mueller"]
+  venue: "Construction Robotics, 2021"
+  image: huang2021barassembly.jpg
+  links:
+    - { label: "arXiv:2105.11438", url: "https://arxiv.org/pdf/2105.11438.pdf" }
+    - { label: "DOI", url: "https://link.springer.com/article/10.1007/s41693-021-00062-z" }
+    - { label: "Youtube videos", url: "https://www.youtube.com/playlist?list=PLZhY1DwlPIx6iAOnYxApMZxA-OZieX7q-" }
+    - { label: "Code", url: "https://github.com/yijiangh/coop_assembly" }
+
+- id: amtsberg2020tree
+  year: 2020
+  title: "Structural upcycling: Matching digital and natural geometry"
+  authors: ["Felix Amtsberg*", "Yijiang Huang*", "Daniel J.M. Marshall", "Kevin Moreno Gata", "Caitlin Mueller"]
+  venue: "Advances in Architectural Geometry, 2020"
+  image: amtsberg2020tree.jpg
+  links:
+    - { label: "PDF", url: "https://yijiangh.github.io/papers/AAG2020_Structural_Upcycling.pdf" }
+    - { label: "Talk-Youtube", url: "https://youtu.be/4nr-HusI-P4" }
+    - { label: "MIT news", url: "https://news.mit.edu/2022/using-natures-structures-wooden-buildings-0309" }
+    - { label: "Dezeen", url: "https://www.dezeen.com/2022/05/05/tree-forks-mit-digital-structures-architecture/" }
+
+- id: garrett2020scalable
+  year: 2020
+  title: "Scalable and Probabilistically Complete Planning for Robotic Spatial Extrusion"
+  authors: ["Caelan R. Garrett*", "Yijiang Huang*", "Tomás Lozano-Pérez", "Caitlin T. Mueller"]
+  venue: "Robotics: Science and Systems (RSS), 2020"
+  image: garrett2020scalable.jpg
+  links:
+    - { label: "arXiv:2002.02360", url: "https://arxiv.org/pdf/2002.02360.pdf" }
+    - { label: "RSS port", url: "https://roboticsconference.org/program/papers/92" }
+    - { label: "Talk", url: "https://youtu.be/1HRFeTMNsxU" }
+    - { label: "Youtube", url: "https://youtu.be/RsBzc7bEdQg" }
+    - { label: "Code", url: "https://github.com/caelan/pb-construction" }
+
+- id: arora2019michell
+  year: 2019
+  title: "Volumetric Michell trusses for parametric design & fabrication"
+  authors: ["Rahul Arora", "Alec Jacobson", "Timothy R. Langlois", "Yijiang Huang", "Caitlin Mueller", "Wojciech Matusik", "Ariel Shamir", "Karan Singh", "David I.W. Levin"]
+  venue: "ACM Symposium on Computational Fabrication, 2019"
+  image: arora2019michell.jpg
+  links:
+    - { label: "Project Page", url: "https://www.dgp.toronto.edu/projects/michell/" }
+    - { label: "PDF", url: "https://www.dgp.toronto.edu/projects/michell/volumetric_michell_truss_scf19_arora_et_al.pdf" }
+    - { label: "DOI", url: "https://dl.acm.org/doi/abs/10.1145/3328939.3328999" }
+
+- id: tessmer2019acadia
+  year: 2019
+  title: "Additive Casting of Mass-Customizable Bricks: Workflow for Design and Robotic Fabrication"
+  authors: ["Lavender Tessmer", "Yijiang Huang", "Caitlin Mueller"]
+  venue: "Conference of The Association for Computer Aided Design in Architecture (ACADIA), 2019"
+  image: tessmer2019acadia.jpg
+  links:
+    - { label: "Project Page", url: "https://www.lavender-tessmer.com/additive-casting" }
+    - { label: "PDF", url: "https://yijiangh.github.io/papers/Tessmer_acadia19.pdf" }
+    - { label: "CumInCAD Port", url: "http://papers.cumincad.org/data/works/att/acadia19_198.pdf" }
+
+- id: huang2018automated
+  year: 2018
+  title: "Automated sequence and motion planning for robotic spatial extrusion of 3D trusses"
+  authors: ["Yijiang Huang", "Caelan R. Garrett", "Caitlin T. Mueller"]
+  venue: "Construction Robotics, 2018"
+  image: huang2018automated.jpg
+  links:
+    - { label: "arXiv:1810.00998", url: "https://arxiv.org/abs/1810.00998" }
+    - { label: "DOI", url: "https://link.springer.com/article/10.1007/s41693-018-0012-z" }
+    - { label: "Youtube videos", url: "https://www.youtube.com/playlist?list=PLdlQ2M-oI1DxrZu83V7BInOxSFdkqfmKg" }
+    - { label: "Code-ROS", url: "https://github.com/yijiangh/choreo" }
+
+- id: huang2018robarch
+  year: 2018
+  title: "Robotic extrusion of architectural structures with nonstandard topology"
+  authors: ["Yijiang Huang", "Josephine Carstensen", "Lavender Tessmer and Caitlin Mueller"]
+  venue: "Robotic Fabrication in Architecture, Art and Design 2018"
+  image: huang2018robarch.jpg
+  links:
+    - { label: "PDF", url: "https://yijiangh.github.io/papers/Huang2019_RobArch.pdf" }
+    - { label: "DOI", url: "https://link.springer.com/chapter/10.1007/978-3-319-92294-2_29" }
+    - { label: "Code-ROS", url: "https://github.com/yijiangh/choreo" }
+
+- id: huang2018iass
+  year: 2018
+  title: "3D truss topology optimization for automated robotic spatial extrusion"
+  authors: ["Yijiang Huang", "Josephine Carstensen and Caitlin Mueller"]
+  venue: "Proceedings of International Association for Shell and Spatial Structures (IASS) 2018"
+  image: huang2018iass.jpg
+  links:
+    - { label: "PDF", url: "https://yijiangh.github.io/papers/HuangCarstensenMueller_IASS2018.pdf" }
+    - { label: "Code-ROS", url: "https://github.com/yijiangh/choreo" }
+
+- id: tam2018fabrication
+  year: 2018
+  title: "Fabrication-aware structural optimisation of lattice additive-manufactured with robot-arm"
+  authors: ["Kam-Ming Mark Tam", "Daniel J. Marshall", "Mitchell Gu", "Jasmine Kim", "Yijiang Huang", "Justin Lavallee", "Caitlin T. Mueller"]
+  venue: "International Journal of Rapid Manufacturing, 2018"
+  image: tam2018fabrication.jpg
+  links:
+    - { label: "PDF", url: "https://yijiangh.github.io/papers/IJRapidM2018_KMMTetal.pdf" }
+    - { label: "DOI", url: "https://www.inderscienceonline.com/doi/abs/10.1504/IJRAPIDM.2018.092908" }
+
+- id: huang2016framefab
+  year: 2016
+  title: "FrameFab: Robotic Fabrication of Frame Shapes"
+  authors: ["Yijiang Huang", "Juyong Zhang", "Xin Hu", "Guoxian Song", "Zhongyuan Liu", "Lei Yu and Ligang Liu"]
+  venue: "ACM Transactions on Graphics (TOG), 2016"
+  image: huang2016framefab.jpg
+  links:
+    - { label: "PDF", url: "https://yijiangh.github.io/papers/a224-huang.pdf" }
+    - { label: "ACM-DL Port", url: "https://dl.acm.org/citation.cfm?id=2982401" }
+    - { label: "Code", url: "https://github.com/yijiangh/FrameFab" }
+    - { label: "Video", url: "https://vimeo.com/207314054" }
+
+- id: yu2016acadia
+  year: 2016
+  title: "Highly Informed Robotic 3D Printed Polygon Mesh - A Novel Strategy of 3D Spatial Printing"
+  authors: ["Lei Yu", "Yijiang Huang", "Zhongyuan Liu", "Sai Xiao", "Ligang Liu", "Guoxian Song", "Yanxin Wang"]
+  venue: "Conference of The Association for Computer Aided Design in Architecture (ACADIA), 2016"
+  image: yu2016acadia.jpg
+  links:
+    - { label: "PDF", url: "https://yijiangh.github.io/papers/acadia16_yu.pdf" }
+    - { label: "CumInCAD Port", url: "http://papers.cumincad.org/cgi-bin/works/paper/acadia16_298" }

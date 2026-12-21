@@ -1,0 +1,9 @@
+# The PI reviews every change. Design-owned paths are listed so the reason is visible in a pull request.
+*                     @yijiangh
+/src/styles/          @yijiangh
+/src/components/      @yijiangh
+/src/layouts/         @yijiangh
+/src/pages/           @yijiangh
+/src/schemas.ts       @yijiangh
+/scripts/             @yijiangh
+/.github/             @yijiangh

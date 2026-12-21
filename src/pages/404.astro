@@ -1,0 +1,14 @@
+---
+import Page from '../layouts/Page.astro';
+import Prose from '../components/Prose.astro';
+import { url } from '../lib/url.ts';
+---
+
+<Page title="Page not found">
+  <section class="container page">
+    <h1 class="page-title">Page not found</h1>
+    <Prose>
+      <p>This address does not lead anywhere. Start again from the <a href={url('/')}>home page</a>.</p>
+    </Prose>
+  </section>
+</Page>

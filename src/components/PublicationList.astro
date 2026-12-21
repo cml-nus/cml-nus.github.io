@@ -1,0 +1,29 @@
+---
+import PublicationItem from './PublicationItem.astro';
+import SectionLabel from './SectionLabel.astro';
+import { publicationsByYear } from '../lib/data.ts';
+---
+
+<div class="years">
+  {publicationsByYear.map(({ year, papers }) => (
+    <section>
+      <SectionLabel>{year}</SectionLabel>
+      <div class="papers">
+        {papers.map((paper) => <PublicationItem paper={paper} />)}
+      </div>
+    </section>
+  ))}
+</div>
+
+<style>
+  .years {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+  .papers {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+</style>
