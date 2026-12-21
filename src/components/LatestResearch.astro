@@ -1,0 +1,77 @@
+---
+// Home page: the three newest papers from src/data/publications.yaml (chosen automatically),
+// with a way on to the full list.
+import PublicationItem from './PublicationItem.astro';
+import { latestPapers } from '../lib/data.ts';
+import { url } from '../lib/url.ts';
+
+const hasEqual = latestPapers.some((p) => p.authors.some((a) => a.endsWith('*')));
+---
+
+<section class="container latest">
+  <h2>Latest research</h2>
+  <div class="papers">
+    {latestPapers.map((paper) => <PublicationItem paper={paper} />)}
+  </div>
+  {hasEqual && <p class="note">* indicates that authors contributed equally.</p>}
+  <div class="more">
+    <a href={url('/publications/')}>
+      All publications
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M6 3.5 L10.5 8 L6 12.5" /></svg>
+    </a>
+  </div>
+</section>
+
+<style>
+  .latest {
+    padding-top: 8px;
+    padding-bottom: 88px;
+  }
+  h2 {
+    margin-bottom: 32px;
+    font-size: var(--text-h2);
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .papers {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+  .note {
+    margin-top: 20px;
+    font-size: var(--text-sm);
+    color: var(--ink-3);
+  }
+  .more {
+    display: flex;
+    justify-content: center;
+    margin-top: 44px;
+  }
+  .more a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: var(--tap);
+    padding: 0 16px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-s);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: var(--text-base);
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .more a:hover {
+    border-color: var(--ink);
+  }
+  .more svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+</style>

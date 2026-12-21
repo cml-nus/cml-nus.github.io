@@ -55,6 +55,10 @@ p {
   padding-top: 56px;
   padding-bottom: 96px;
 }
+/* A page section that is followed by another one */
+.page.flush {
+  padding-bottom: 64px;
+}
 .page-title {
   margin-bottom: 40px;
   font-size: var(--text-h1);

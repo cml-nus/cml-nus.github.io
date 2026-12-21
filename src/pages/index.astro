@@ -1,14 +1,16 @@
 ---
-// Home: banner, then the lab's introduction. Edit the wording below; the layout lives in components.
+// Home: banner, the lab's introduction, then the three newest papers.
+// Edit the wording below; the layout lives in components.
 import Page from '../layouts/Page.astro';
 import Hero from '../components/Hero.astro';
 import Prose from '../components/Prose.astro';
+import LatestResearch from '../components/LatestResearch.astro';
 import { url } from '../lib/url.ts';
 ---
 
 <Page home>
   <Hero />
-  <section class="container page">
+  <section class="container page flush">
     <Prose>
       <p>
         The <strong>Constructive Machines Lab</strong> (CML) is a research group within the
@@ -30,4 +32,5 @@ import { url } from '../lib/url.ts';
       </p>
     </Prose>
   </section>
+  <LatestResearch />
 </Page>

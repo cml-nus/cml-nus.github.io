@@ -29,6 +29,9 @@ export const publicationsByYear = [...new Set(publications.map((p) => p.year))]
   .sort((a, b) => b - a)
   .map((year) => ({ year, papers: publications.filter((p) => p.year === year) }));
 
+/** The three newest papers, featured on the home page. */
+export const latestPapers = publicationsByYear.flatMap((group) => group.papers).slice(0, 3);
+
 const roleRank = (m: Member) => ROLES.indexOf(m.role);
 /** Current members, ordered by role (the order of ROLES in src/schemas.ts), then file order. */
 export const currentMembers = team.filter((m) => !m.alumni).sort((a, b) => roleRank(a) - roleRank(b));

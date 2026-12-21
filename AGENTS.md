@@ -42,7 +42,8 @@ that lists its fields; `src/schemas.ts` is the exact definition. Unknown fields,
 ### Add a publication
 
 1. Add an entry to `src/data/publications.yaml`. Position matters: papers are grouped by `year`,
-   and within a year they appear in file order, so put the newest first.
+   and within a year they appear in file order, so put the newest first. The three newest papers
+   also appear on the home page under "Latest research".
 2. `id`: BibTeX-style key in lowercase, e.g. `huang2027planning`. Must be unique.
 3. `authors`: one name per item, spelled as on the paper. Add `*` after a name for equal contribution.
    Names that exactly match a current member in `team.yaml` link to the Team page automatically.
@@ -98,8 +99,11 @@ These were chosen by the PI. Do not "improve" them without being asked.
 
 - The look: clean, simple, functional. White pages, ink text, one accent (the logo's cyan), hairlines.
   Inter for text, IBM Plex Mono for small labels.
-- Home page: the banner (large logo assembling itself beside the tagline), then the introduction text.
-  No publication, news or member lists on the home page, no mascot, no call-to-action buttons.
+- Home page, top to bottom: the banner (large logo assembling itself beside the tagline, with the two
+  buttons "Explore our research" and "Meet the lab"), the introduction text, then "Latest research".
+  No news or member lists on the home page, no mascot, no caption under the banner logo.
+- "Latest research" shows the three newest papers automatically: the first three by year, then by
+  order in `publications.yaml`. To feature a paper, list it first within its year.
 - Header: animated lattice logo, wordmark, then the NUS logo in black and white, then the menu.
   On the home page the header logo stays still because the banner logo is animating.
 - The mascot appears only on the Team page ("You?" tile), in the Amber palette. It changes costume by

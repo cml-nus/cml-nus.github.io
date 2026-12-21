@@ -1,18 +1,29 @@
 ---
-// Home page banner: the large logo assembles itself next to the lab's one-line mission.
+// Home page banner: the large logo assembles itself next to the lab's one-line mission,
+// with two ways onward: the research (Publications) and the people (Team).
 import Logo from './Logo.astro';
 import { site } from '../lib/data.ts';
+import { url } from '../lib/url.ts';
 ---
 
 <section class="hero">
   <div class="container row">
-    <div class="mark">
-      <button type="button" data-replay="click" aria-label="Replay the logo assembly">
-        <Logo size={232} animate />
-      </button>
-      <div class="caption">19 bars, placed in order.<br />Click the lattice to replay.</div>
+    <button type="button" class="mark" data-replay="click" aria-label="Replay the logo assembly">
+      <Logo size={232} animate />
+    </button>
+    <div class="text">
+      <p class="tagline">{site.tagline}</p>
+      <div class="actions">
+        <a class="primary" href={url('/publications/')}>
+          Explore our research
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M4.5 13.5 L13.5 4.5 M6.5 4.5 H13.5 V11.5" /></svg>
+        </a>
+        <a class="secondary" href={url('/team/')}>
+          Meet the lab
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M3 9 H15 M10.5 4.5 L15 9 L10.5 13.5" /></svg>
+        </a>
+      </div>
     </div>
-    <p class="tagline">{site.tagline}</p>
   </div>
 </section>
 
@@ -32,27 +43,21 @@ import { site } from '../lib/data.ts';
     padding-bottom: 56px;
   }
   .mark {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-  }
-  button {
     display: block;
     padding: 0;
     border: 0;
     background: none;
     cursor: pointer;
   }
-  .caption {
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    line-height: 1.5;
-    color: var(--ink-3);
-  }
-  .tagline {
+  .text {
     flex: 999 1 420px;
     min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 32px;
+  }
+  .tagline {
     text-align: right;
     font-size: var(--text-hero);
     line-height: 1.2;
@@ -61,13 +66,64 @@ import { site } from '../lib/data.ts';
     letter-spacing: -0.01em;
     color: var(--accent);
   }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px 12px;
+  }
+  .actions a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 52px;
+    font-size: var(--text-base);
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .actions svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .primary {
+    gap: 12px;
+    padding: 0 24px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--surface);
+  }
+  .primary:hover {
+    background: var(--ink-hover);
+    color: var(--surface);
+  }
+  .secondary {
+    gap: 8px;
+    padding: 0 16px;
+    color: var(--ink);
+  }
+  .secondary:hover {
+    color: var(--link);
+  }
   @media (max-width: 760px) {
     .mark :global(svg) {
       width: 160px;
       height: 160px;
     }
+    .text {
+      align-items: flex-start;
+    }
     .tagline {
       text-align: left;
+    }
+    .actions {
+      justify-content: flex-start;
+    }
+    .secondary {
+      padding-left: 0;
     }
   }
 </style>
