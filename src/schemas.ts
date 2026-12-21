@@ -48,6 +48,7 @@ const publication = z.strictObject({
   award: text(80).optional(),
   image: imageFile.optional(),
   imageAlt: text(200).optional(),
+  featured: z.boolean().default(false),
   links: z.array(link).max(8).default([]),
 });
 
@@ -90,6 +91,16 @@ const course = z.strictObject({
   url: webUrl.optional(),
 });
 
+const opening = z.strictObject({
+  id,
+  type: text(60),
+  title: text(80),
+  summary: text(300),
+  applyLabel: text(40),
+  formUrl: webUrl.refine((u) => /^https:\/\/(docs\.google\.com\/forms\/|forms\.gle\/)/.test(u), 'must be a Google Forms address'),
+  emailSubject: text(80),
+});
+
 const site = z.strictObject({
   name: text(60),
   tagline: text(140),
@@ -99,7 +110,8 @@ const site = z.strictObject({
   address: text(120).optional(),
   email: z.email('must be an email address').optional(),
   scholarUrl: webUrl.optional(),
-  hiringUrl: webUrl,
+  applyEmail: z.email('must be an email address'),
+  researchStatementUrl: webUrl.optional(),
 });
 
 export const schemas = {
@@ -109,6 +121,7 @@ export const schemas = {
   news: z.array(news),
   gallery: z.array(photo),
   courses: z.array(course),
+  openings: z.array(opening),
 };
 
 export type DataName = keyof typeof schemas;
@@ -118,6 +131,7 @@ export type Member = z.infer<typeof member>;
 export type NewsItem = z.infer<typeof news>;
 export type Photo = z.infer<typeof photo>;
 export type Course = z.infer<typeof course>;
+export type Opening = z.infer<typeof opening>;
 
 /** Which folder under src/assets/ each image field points into. */
 export const IMAGE_FIELDS = [

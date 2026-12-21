@@ -13,4 +13,20 @@
     font-size: var(--text-lead);
     line-height: 1.65;
   }
+  .prose :global(ol),
+  .prose :global(ul) {
+    margin: 0;
+    padding-left: 1.4em;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .prose :global(li > ul) {
+    margin-top: 10px;
+    gap: 6px;
+  }
+  .prose :global(.fine) {
+    font-size: var(--text-ui);
+    color: var(--ink-2);
+  }
 </style>

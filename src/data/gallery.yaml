@@ -1,6 +1,6 @@
 # Lab gathering photos for the sliding gallery ("Lab life") on /team/.
 # The gallery appears on the page as soon as this list has one photo.
-# Put the picture in src/assets/gallery/ (landscape, about 1600 px wide, under 1.5 MB).
+# Put the picture in src/assets/gallery/ (landscape, about 1200 px wide, under 1.5 MB).
 # Ask everyone in the picture before adding it.
 #
 # - image: lab-dinner-2027-03.jpg

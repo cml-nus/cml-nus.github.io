@@ -1,14 +1,14 @@
 ---
 // The "You?" tile at the end of the team grid, with the mascot.
 import Mascot from './Mascot.astro';
-import { site } from '../lib/data.ts';
+import { url } from '../lib/url.ts';
 ---
 
 <div class="join">
   <div class="ring"><div class="mascot-box"><Mascot /></div></div>
   <div class="name">You?</div>
   <div class="role">We are looking for students and postdocs.</div>
-  <a href={site.hiringUrl}>For prospective students</a>
+  <a href={url('/join/')}>For prospective students</a>
 </div>
 
 <style>

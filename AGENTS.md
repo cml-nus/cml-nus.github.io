@@ -16,6 +16,8 @@ If a task seems to need a change outside those two folders, stop and ask the PI 
 | post news                        | `src/data/news.yaml`                            |                                          |
 | add a lab gathering photo        | `src/data/gallery.yaml`, `src/assets/gallery/`  |                                          |
 | list a course                    | `src/data/courses.yaml`                         |                                          |
+| open or close a position         | `src/data/openings.yaml`                        |                                          |
+| reword the Join page             | the text inside `src/pages/join.astro`          |                                          |
 | change tagline, address, email   | `src/data/site.yaml`                            |                                          |
 | reword the home page intro       | the text inside `src/pages/index.astro`         |                                          |
 | change colours, fonts, sizes     |                                                 | `src/styles/tokens.css`                  |
@@ -42,8 +44,8 @@ that lists its fields; `src/schemas.ts` is the exact definition. Unknown fields,
 ### Add a publication
 
 1. Add an entry to `src/data/publications.yaml`. Position matters: papers are grouped by `year`,
-   and within a year they appear in file order, so put the newest first. The three newest papers
-   also appear on the home page under "Latest research".
+   and within a year they appear in file order, so put the newest first. Add `featured: true` to show
+   a paper on the home page under "Latest research" (at most three are shown).
 2. `id`: BibTeX-style key in lowercase, e.g. `huang2027planning`. Must be unique.
 3. `authors`: one name per item, spelled as on the paper. Add `*` after a name for equal contribution.
    Names that exactly match a current member in `team.yaml` link to the Team page automatically.
@@ -78,6 +80,14 @@ Put the picture in `src/assets/gallery/` (landscape, about 1600 px wide, under 1
 `image`, `alt` and `caption` to `src/data/gallery.yaml`. Ask everyone in the picture first.
 The "Lab life" gallery on the Team page appears once the list has at least one photo.
 
+### Open or close a position
+
+Each card on the Join page is one entry in `src/data/openings.yaml`: `type` (the small label), `title`,
+`summary`, `applyLabel` (button text), `formUrl` (its Google Form) and `emailSubject` (the subject line
+applicants must use for the follow-up email, which goes to `applyEmail` in `site.yaml`).
+Remove the entry when the position is filled. The forms' questions are defined in
+`tools/application-forms.gs`; change them there and re-run that script rather than editing a form by hand.
+
 ### Courses
 
 The Courses page and its menu item appear once `src/data/courses.yaml` has at least one course.
@@ -102,10 +112,13 @@ These were chosen by the PI. Do not "improve" them without being asked.
 - Home page, top to bottom: the banner (large logo assembling itself beside the tagline, with the two
   buttons "Explore our research" and "Meet the lab"), the introduction text, then "Latest research".
   No news or member lists on the home page, no mascot, no caption under the banner logo.
-- "Latest research" shows the three newest papers automatically: the first three by year, then by
-  order in `publications.yaml`. To feature a paper, list it first within its year.
+- "Latest research" shows only papers marked `featured: true` in `publications.yaml` (at most three,
+  newest first). The PI decides which papers are featured.
 - Header: animated lattice logo, wordmark, then the NUS logo in black and white, then the menu.
   On the home page the header logo stays still because the banner logo is animating.
+- Join page: introduction, one card per open position (label, title, summary, Apply button to a Google
+  Form, and the follow-up email's subject line), then "How to apply" in two steps: the form, then an
+  email with attachments. The "Lab life" gallery on the Team page is half the page width on purpose.
 - The mascot appears only on the Team page ("You?" tile), in the Amber palette. It changes costume by
   date (Halloween, Christmas); the dates are in `src/components/Mascot.astro`.
 - Publications: full list, grouped by year. No separate theses or workshop-abstract sections.

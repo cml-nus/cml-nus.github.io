@@ -13,10 +13,11 @@ const many = photos.length > 1;
 {photos.length > 0 && (
   <section class="gallery" data-gallery aria-roledescription="carousel" aria-label="Lab life photos">
     <SectionLabel spaced>Lab life</SectionLabel>
+    <div class="frame">
     <div class="track" data-track tabindex="0">
       {photos.map((p, i) => (
         <figure data-caption={p.caption} aria-label={`Photo ${i + 1} of ${photos.length}`}>
-          <Image src={p.src} alt={p.alt} widths={[640, 1080, 1600]} sizes="(min-width: 1080px) 1032px, 100vw" loading={i === 0 ? 'eager' : 'lazy'} />
+          <Image src={p.src} alt={p.alt} widths={[520, 1040]} sizes="(min-width: 568px) 520px, 100vw" loading={i === 0 ? 'eager' : 'lazy'} />
         </figure>
       ))}
     </div>
@@ -42,6 +43,7 @@ const many = photos.length > 1;
           <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M3 9 H15 M10.5 4.5 L15 9 L10.5 13.5" /></svg>
         </button>
       )}
+    </div>
     </div>
   </section>
 )}
@@ -88,6 +90,10 @@ const many = photos.length > 1;
 </script>
 
 <style>
+  /* Half the page width: a snapshot, not a banner. */
+  .frame {
+    max-width: 520px;
+  }
   .track {
     display: flex;
     overflow-x: auto;

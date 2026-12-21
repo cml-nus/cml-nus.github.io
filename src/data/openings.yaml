@@ -1,0 +1,19 @@
+# Open positions shown as cards on /join/. Remove an entry when a position is filled.
+# formUrl: the Google Form applicants fill in. emailSubject: the subject line they must use
+# for the follow-up email (sent to applyEmail in site.yaml).
+
+- id: phd
+  type: "Graduate research · Fully funded"
+  title: "PhD students"
+  summary: "Multiple fully funded positions in the Department of Civil and Environmental Engineering at NUS, to advance robotic and design intelligence for automated construction."
+  applyLabel: "Apply for a PhD position"
+  formUrl: "https://docs.google.com/forms/d/1ALyMffgaKwBkrqBBJtL7xtfodC0tkIeFYOHRr1-mz7E/viewform"
+  emailSubject: "PhD Application - Your Name"
+
+- id: postdoc
+  type: "Postdoctoral research · Fully funded"
+  title: "Postdoctoral researchers"
+  summary: "Multiple fully funded positions for researchers who want to advance robotic and design intelligence for automated construction."
+  applyLabel: "Apply for a postdoc position"
+  formUrl: "https://docs.google.com/forms/d/1YlA9QDGy2pqlDr8jKiXB8BVw4lOYYNXSV61MU8Tvk4I/viewform"
+  emailSubject: "Postdoc Application - Your Name"

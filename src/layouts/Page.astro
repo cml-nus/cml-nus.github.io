@@ -16,7 +16,7 @@ interface Props {
   title?: string;
   description?: string;
   /** Which menu item to mark as the current page. */
-  current?: 'publications' | 'team' | 'news' | 'courses';
+  current?: 'publications' | 'team' | 'news' | 'courses' | 'join';
   home?: boolean;
 }
 const { title, description = site.description, current, home = false } = Astro.props;

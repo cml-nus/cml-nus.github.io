@@ -44,6 +44,7 @@
   --text-base: 1rem; /* 16 */
   --text-brand: 1.0625rem; /* 17 */
   --text-lead: 1.125rem; /* 18 */
+  --text-h3: 1.5rem; /* 24 */
   --text-h2: 1.875rem; /* 30 */
   --text-h1: 2.25rem; /* 36 */
   --text-hero: clamp(1.875rem, 4.2vw, 3rem); /* 30 to 48 */

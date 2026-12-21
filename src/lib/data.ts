@@ -1,13 +1,14 @@
 // Loads and validates the YAML files in src/data/ for the pages.
 import { parse } from 'yaml';
 import { validate, ROLES } from '../schemas.ts';
-import type { DataName, Site, Publication, Member, NewsItem, Photo, Course } from '../schemas.ts';
+import type { DataName, Site, Publication, Member, NewsItem, Photo, Course, Opening } from '../schemas.ts';
 import siteRaw from '../data/site.yaml?raw';
 import publicationsRaw from '../data/publications.yaml?raw';
 import teamRaw from '../data/team.yaml?raw';
 import newsRaw from '../data/news.yaml?raw';
 import galleryRaw from '../data/gallery.yaml?raw';
 import coursesRaw from '../data/courses.yaml?raw';
+import openingsRaw from '../data/openings.yaml?raw';
 
 function load<T>(name: DataName, raw: string): T {
   const { data, problems } = validate(name, parse(raw));
@@ -23,14 +24,18 @@ export const team = load<Member[]>('team', teamRaw);
 export const news = load<NewsItem[]>('news', newsRaw);
 export const gallery = load<Photo[]>('gallery', galleryRaw);
 export const courses = load<Course[]>('courses', coursesRaw);
+export const openings = load<Opening[]>('openings', openingsRaw);
 
 /** Papers grouped by year, newest year first; file order is kept inside a year. */
 export const publicationsByYear = [...new Set(publications.map((p) => p.year))]
   .sort((a, b) => b - a)
   .map((year) => ({ year, papers: publications.filter((p) => p.year === year) }));
 
-/** The three newest papers, featured on the home page. */
-export const latestPapers = publicationsByYear.flatMap((group) => group.papers).slice(0, 3);
+/** Papers marked `featured: true`, shown on the home page (newest first, at most three). */
+export const latestPapers = publicationsByYear
+  .flatMap((group) => group.papers)
+  .filter((paper) => paper.featured)
+  .slice(0, 3);
 
 const roleRank = (m: Member) => ROLES.indexOf(m.role);
 /** Current members, ordered by role (the order of ROLES in src/schemas.ts), then file order. */

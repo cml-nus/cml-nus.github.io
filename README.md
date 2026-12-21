@@ -14,6 +14,7 @@ Everything you normally change is a text file in `src/data/` or an image in `src
 | News                | `src/data/news.yaml`          |
 | Lab gathering photos | `src/data/gallery.yaml`      |
 | Courses             | `src/data/courses.yaml`       |
+| Open positions      | `src/data/openings.yaml`      |
 | Tagline, address    | `src/data/site.yaml`          |
 
 Step-by-step recipes and the rules are in [AGENTS.md](AGENTS.md). Read it once before your first edit.
@@ -40,6 +41,7 @@ Requires Node.js 22.23 or newer (24 recommended).
 - `src/styles/tokens.css`: every colour, font and size. Nothing else may define them.
 - `src/components/`, `src/layouts/`, `src/pages/`: the design. Changes here need the PI's review.
 - `scripts/`: the checks behind `npm run check`.
+- `tools/application-forms.gs`: Google Apps Script that defines the questions of the two application forms.
 - `.github/workflows/`: `check.yml` runs on pull requests, `deploy.yml` publishes `main`.
 
 ## Address

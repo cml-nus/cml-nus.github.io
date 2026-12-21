@@ -8,4 +8,6 @@ university: "National University of Singapore"
 # address: "Room, building"
 # email: "lab@example.org"
 scholarUrl: "https://scholar.google.com/citations?user=6W-0MUUAAAAJ"
-hiringUrl: "https://yijiangh.github.io/hiring/"
+# Where applicants send their follow-up email (Join page).
+applyEmail: "huang@hey.com"
+researchStatementUrl: "https://yijiangh.github.io/papers/research_statement_public_2026.pdf"

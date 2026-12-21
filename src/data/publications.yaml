@@ -1,9 +1,11 @@
 # Publications shown on /publications/, newest first.
 # Within one year, papers appear in the order they are listed here.
+# featured: true puts a paper on the home page under "Latest research" (at most three are shown).
 # How to add one: see AGENTS.md, section "Add a publication".
 
 - id: leung2026scaffolding
   year: 2026
+  featured: true
   title: "A robot-friendly scaffolding system with passive error correction using tapered screw connectors"
   authors: ["Pok Yin Victor Leung*", "Yijiang Huang*", "Yen-Ting Liu", "Jakob Genhart", "Zihao Li", "Caelan Garrett", "Stelian Coros"]
   venue: "Construction Robotics, 2026. Presented at RobArch 2026"

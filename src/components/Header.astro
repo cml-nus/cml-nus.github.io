@@ -7,7 +7,7 @@ import { courses, site } from '../lib/data.ts';
 import { url } from '../lib/url.ts';
 
 interface Props {
-  current?: 'publications' | 'team' | 'news' | 'courses';
+  current?: 'publications' | 'team' | 'news' | 'courses' | 'join';
   home?: boolean;
 }
 const { current, home = false } = Astro.props;
@@ -18,6 +18,7 @@ const items = [
   { key: 'news', label: 'News', href: url('/news/') },
   // Courses joins the menu once src/data/courses.yaml lists a course.
   ...(courses.length ? [{ key: 'courses', label: 'Courses', href: url('/courses/') }] : []),
+  { key: 'join', label: 'Join', href: url('/join/') },
 ];
 const BrandText = home ? 'h1' : 'span';
 ---
