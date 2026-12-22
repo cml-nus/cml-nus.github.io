@@ -53,4 +53,4 @@ if (problems.length) {
   process.exit(1);
 }
 const count = (n) => loaded[n]?.length ?? 0;
-console.log(`✓ content: ${count('publications')} publications, ${count('team')} team entries, ${count('news')} news items, ${count('gallery')} gallery photos, ${count('courses')} courses`);
+console.log(`✓ content: ${count('publications')} publications, ${count('theses')} theses, ${count('team')} team entries, ${count('news')} news items, ${count('gallery')} gallery photos, ${count('courses')} courses`);

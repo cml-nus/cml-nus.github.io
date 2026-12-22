@@ -1,9 +1,10 @@
 // Loads and validates the YAML files in src/data/ for the pages.
 import { parse } from 'yaml';
 import { validate, ROLES } from '../schemas.ts';
-import type { DataName, Site, Publication, Member, NewsItem, Photo, Course, Opening } from '../schemas.ts';
+import type { DataName, Site, Publication, Thesis, Member, NewsItem, Photo, Course, Opening } from '../schemas.ts';
 import siteRaw from '../data/site.yaml?raw';
 import publicationsRaw from '../data/publications.yaml?raw';
+import thesesRaw from '../data/theses.yaml?raw';
 import teamRaw from '../data/team.yaml?raw';
 import newsRaw from '../data/news.yaml?raw';
 import galleryRaw from '../data/gallery.yaml?raw';
@@ -20,6 +21,7 @@ function load<T>(name: DataName, raw: string): T {
 
 export const site = load<Site>('site', siteRaw);
 export const publications = load<Publication[]>('publications', publicationsRaw);
+export const theses = load<Thesis[]>('theses', thesesRaw);
 export const team = load<Member[]>('team', teamRaw);
 export const news = load<NewsItem[]>('news', newsRaw);
 export const gallery = load<Photo[]>('gallery', galleryRaw);

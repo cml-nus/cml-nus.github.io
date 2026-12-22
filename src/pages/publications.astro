@@ -1,7 +1,8 @@
 ---
-// Publications: the list comes from src/data/publications.yaml.
+// Publications: papers come from src/data/publications.yaml, PhD theses from src/data/theses.yaml.
 import Page from '../layouts/Page.astro';
 import PublicationList from '../components/PublicationList.astro';
+import ThesisList from '../components/ThesisList.astro';
 import { site } from '../lib/data.ts';
 ---
 
@@ -13,5 +14,6 @@ import { site } from '../lib/data.ts';
       {site.scholarUrl && <>Also on <a href={site.scholarUrl}>Google Scholar</a>.</>}
     </p>
     <PublicationList />
+    <ThesisList />
   </section>
 </Page>

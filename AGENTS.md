@@ -12,6 +12,7 @@ If a task seems to need a change outside those two folders, stop and ask the PI 
 | You want to…                     | Edit                                            | Design-owned (ask first)                 |
 | -------------------------------- | ----------------------------------------------- | ---------------------------------------- |
 | add or fix a publication         | `src/data/publications.yaml`, `src/assets/publications/` |                                 |
+| add a PhD thesis                 | `src/data/theses.yaml`                          |                                          |
 | add, update or retire a person   | `src/data/team.yaml`, `src/assets/team/`        |                                          |
 | post news                        | `src/data/news.yaml`                            |                                          |
 | add a lab gathering photo        | `src/data/gallery.yaml`, `src/assets/gallery/`  |                                          |
@@ -55,6 +56,18 @@ that lists its fields; `src/schemas.ts` is the exact definition. Unknown fields,
 6. `links`: label and address pairs. Put `"Project Page"` first when there is one; common labels are
    `"PDF"`, `"DOI"`, `"Code"`, `"Video"`, `"Talk"`. Only public addresses: no drafts, no paywalled files
    the lab may not share.
+
+### Add a PhD thesis
+
+Theses appear at the end of the Publications page, under "PhD Theses", in file order: put the newest
+first. Each entry in `src/data/theses.yaml` reads like a citation:
+
+1. `id`: the BibTeX key in lowercase, e.g. `huang2022dissertation`.
+2. `author`, `title` (without quotes; the page adds them), `degree` (e.g. `"Ph.D. dissertation"`),
+   `school`, `date` as it should read (e.g. `"September 2022"`), and `supervisors`, one name per item.
+3. `bibtex` (optional): the full BibTeX entry, written as a block after `bibtex: |`. It appears
+   under a "BibTeX" button.
+4. `links`: usually just `"PDF"`. No teaser image.
 
 ### Add a team member
 
@@ -124,7 +137,8 @@ These were chosen by the PI. Do not "improve" them without being asked.
   date (Halloween, Christmas); the dates are in `src/components/Mascot.astro`.
 - Footer: wordmark, department, university, and "© <year> Constructive Machines Lab". No room or lab
   email.
-- Publications: full list, grouped by year. No separate theses or workshop-abstract sections.
+- Publications: full list, grouped by year, then "PhD Theses" from the lab at the end (no teaser
+  images). No workshop-abstract sections.
 - Nothing hugs the left edge with empty space beside it. Pages that are mostly running text (Home
   below the banner, Join) use the centred reading column, `container narrow`. On the Team page the
   member tiles and the gallery are centred.

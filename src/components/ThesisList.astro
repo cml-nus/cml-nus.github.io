@@ -1,0 +1,120 @@
+---
+// "PhD Theses" at the end of Publications: entries from src/data/theses.yaml, in file order.
+// Each entry reads like a citation: author, "title," degree, school, date, supervisors.
+// The BibTeX button opens the entry's BibTeX below the buttons.
+import SectionLabel from './SectionLabel.astro';
+import { theses, memberNames } from '../lib/data.ts';
+import { url } from '../lib/url.ts';
+
+/** "A", "A and B", "A, B and C" */
+const names = (list: string[]) => (list.length < 2 ? list.join('') : `${list.slice(0, -1).join(', ')} and ${list.at(-1)}`);
+---
+
+{theses.length > 0 && (
+  <section>
+    <SectionLabel spaced>PhD Theses</SectionLabel>
+    <div class="theses">
+      {theses.map((t) => (
+        <article class="thesis">
+          <div class="author">
+            {memberNames.has(t.author) ? <a href={url('/team/')}>{t.author}</a> : t.author},
+          </div>
+          <h3>“{t.title},”</h3>
+          <div class="venue">
+            {t.degree}, {t.school}, {t.date}, supervised by {names(t.supervisors)}.
+          </div>
+          {(t.bibtex || t.links.length > 0) && (
+            <div class="links">
+              {t.bibtex && (
+                <button type="button" aria-expanded="false" aria-controls={`bib-${t.id}`} data-bib-toggle>
+                  BibTeX
+                </button>
+              )}
+              {t.links.map((l) => <a href={l.url}>{l.label}</a>)}
+            </div>
+          )}
+          {t.bibtex && <pre id={`bib-${t.id}`} class="bibtex" hidden>{t.bibtex.trim()}</pre>}
+        </article>
+      ))}
+    </div>
+  </section>
+)}
+
+<style>
+  .theses {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+  .thesis {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .author {
+    font-size: var(--text-ui);
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+  h3 {
+    font-size: var(--text-lead);
+    line-height: 1.35;
+    font-weight: 600;
+  }
+  .venue {
+    font-size: var(--text-meta);
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 6px;
+  }
+  .links a,
+  .links button {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+    padding: 0 12px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-s);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .links a:hover,
+  .links button:hover,
+  .links button[aria-expanded='true'] {
+    border-color: var(--ink);
+  }
+  .bibtex {
+    margin-top: 8px;
+    padding: 12px 16px;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-s);
+    background: var(--band);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: 1.6;
+    color: var(--ink);
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-bib-toggle]').forEach((button) => {
+    const box = document.getElementById(button.getAttribute('aria-controls') ?? '');
+    if (!box) return;
+    button.addEventListener('click', () => {
+      const open = button.getAttribute('aria-expanded') !== 'true';
+      button.setAttribute('aria-expanded', String(open));
+      box.hidden = !open;
+    });
+  });
+</script>

@@ -52,6 +52,19 @@ const publication = z.strictObject({
   links: z.array(link).max(8).default([]),
 });
 
+// A PhD thesis from the lab, listed in "PhD Theses" at the end of Publications.
+const thesis = z.strictObject({
+  id,
+  author: text(80),
+  title: text(300),
+  degree: text(60),
+  school: text(120),
+  date: text(40),
+  supervisors: z.array(text(80).refine((a) => !a.includes(','), 'one person per item, no commas')).min(1),
+  bibtex: text(2000).optional(),
+  links: z.array(link).max(8).default([]),
+});
+
 const YEAR = /\b(19|20)\d\d\b/;
 
 const member = z
@@ -121,6 +134,7 @@ const site = z.strictObject({
 export const schemas = {
   site,
   publications: z.array(publication),
+  theses: z.array(thesis),
   team: z.array(member),
   news: z.array(news),
   gallery: z.array(photo),
@@ -131,6 +145,7 @@ export const schemas = {
 export type DataName = keyof typeof schemas;
 export type Site = z.infer<typeof site>;
 export type Publication = z.infer<typeof publication>;
+export type Thesis = z.infer<typeof thesis>;
 export type Member = z.infer<typeof member>;
 export type NewsItem = z.infer<typeof news>;
 export type Photo = z.infer<typeof photo>;

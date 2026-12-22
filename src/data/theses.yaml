@@ -1,0 +1,20 @@
+# PhD theses from the lab, shown at the end of /publications/ under "PhD Theses", newest first.
+# Fields: id, author, title, degree, school, date, supervisors, bibtex (optional), links (optional).
+# How to add one: see AGENTS.md, section "Add a PhD thesis".
+
+- id: huang2022dissertation
+  author: "Yijiang Huang"
+  title: "Algorithmic planning for robotic assembly of building structures"
+  degree: "Ph.D. dissertation"
+  school: "Massachusetts Institute of Technology"
+  date: "September 2022"
+  supervisors: ["Caitlin Mueller"]
+  bibtex: |
+    @phdthesis{huang2022dissertation,
+      author = {Huang, Yijiang},
+      title = {Algorithmic planning for robotic assembly of building structures},
+      school = {Massachusetts Institute of Technology},
+      year = {2022},
+    }
+  links:
+    - { label: "PDF", url: "https://yijiangh.github.io/papers/huang_2022_dissertation.pdf" }
