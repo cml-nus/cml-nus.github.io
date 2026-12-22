@@ -1,9 +1,12 @@
-# Lab gathering photos for the sliding gallery ("Lab life") on /team/.
-# The gallery appears on the page as soon as this list has one photo.
+# Lab gathering photos for the sliding gallery ("Lab life") on /team/, shown in this order.
 # Put the picture in src/assets/gallery/ (landscape, about 1200 px wide, under 1.5 MB).
-# Ask everyone in the picture before adding it.
+# Ask everyone in the picture before adding it. Arrows appear once there are two or more.
 #
+# Template:
 # - image: lab-dinner-2027-03.jpg
 #   alt: "Eight lab members around a dinner table"
 #   caption: "Lab dinner, March 2027"
-[]
+
+- image: eth-team-2026.jpg
+  alt: "Five lab members standing together on a rooftop terrace above Zurich, with the old town and hills behind them under a blue sky."
+  caption: "The team at ETH Zurich before the move to NUS, October 2026"
