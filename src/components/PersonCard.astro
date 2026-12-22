@@ -19,7 +19,17 @@ const initials = (words[0][0] + (words.length > 1 ? words[words.length - 1][0] :
   </div>
   <div class="name">{member.name}</div>
   <div class="role">{member.role}</div>
-  {member.note && <div class="note">{member.note}</div>}
+  {(member.note || member.coAdvisor) && (
+    <div class="note">
+      {member.note}{member.note && member.coAdvisor && ', '}
+      {member.coAdvisor && (
+        <>
+          co-advised with{' '}
+          {member.coAdvisor.url ? <a href={member.coAdvisor.url}>{member.coAdvisor.name}</a> : member.coAdvisor.name}
+        </>
+      )}
+    </div>
+  )}
   {(member.email || member.website || member.linkedin) && (
     <div class="icons">
       {member.email && (
@@ -64,6 +74,16 @@ const initials = (words[0][0] + (words.length > 1 ? words[words.length - 1][0] :
     align-items: center;
     justify-content: center;
   }
+  /* Two tiles side by side on phones */
+  @media (max-width: 420px) {
+    .person {
+      width: 144px;
+    }
+    .photo {
+      width: 112px;
+      height: 112px;
+    }
+  }
   .photo :global(img) {
     width: 100%;
     height: 100%;
@@ -80,6 +100,9 @@ const initials = (words[0][0] + (words.length > 1 ? words[words.length - 1][0] :
   .note {
     font-size: var(--text-sm);
     color: var(--ink-3);
+  }
+  .note a {
+    color: inherit;
   }
   .icons {
     display: flex;

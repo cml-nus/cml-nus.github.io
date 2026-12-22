@@ -1,12 +1,9 @@
 # Lab-wide facts used in the header, banner, footer and page metadata.
-# "address" and "email" are optional: the footer shows them once they are filled in.
 name: "Constructive Machines Lab"
 tagline: "Rethinking design and construction through building intelligent construction machines."
 description: "The Constructive Machines Lab at the National University of Singapore builds intelligent robot systems for design and construction."
 department: "Department of Civil and Environmental Engineering, College of Design and Engineering"
 university: "National University of Singapore"
-# address: "Room, building"
-# email: "lab@example.org"
 scholarUrl: "https://scholar.google.com/citations?user=6W-0MUUAAAAJ"
 # Where applicants send their follow-up email (Join page).
 applyEmail: "huang@hey.com"

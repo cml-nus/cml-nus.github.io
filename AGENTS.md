@@ -18,7 +18,7 @@ If a task seems to need a change outside those two folders, stop and ask the PI 
 | list a course                    | `src/data/courses.yaml`                         |                                          |
 | open or close a position         | `src/data/openings.yaml`                        |                                          |
 | reword the Join page             | the text inside `src/pages/join.astro`          |                                          |
-| change tagline, address, email   | `src/data/site.yaml`                            |                                          |
+| change tagline or department     | `src/data/site.yaml`                            |                                          |
 | reword the home page intro       | the text inside `src/pages/index.astro`         |                                          |
 | change colours, fonts, sizes     |                                                 | `src/styles/tokens.css`                  |
 | change layout or add a page      |                                                 | `src/components/`, `src/layouts/`, `src/pages/` |
@@ -65,7 +65,9 @@ that lists its fields; `src/schemas.ts` is the exact definition. Unknown fields,
    Without a photo the tile shows the person's initials.
 4. `email`, `website`, `linkedin` are optional. An icon appears only for the ones present.
    Add only what the person has agreed to publish.
-5. When someone leaves: set `alumni: true` and update `note` (e.g. `"PhD 2031, now at …"`).
+5. No years on current members' tiles (no "2027 – Present"); the check rejects them. For a
+   co-supervised student, add `coAdvisor` with the co-advisor's name and page.
+6. When someone leaves: set `alumni: true` and update `note` (e.g. `"PhD 2031, now at …"`).
    Do not delete them.
 
 ### Add a news item
@@ -121,6 +123,8 @@ These were chosen by the PI. Do not "improve" them without being asked.
   email with attachments. The "Lab life" gallery on the Team page is half the page width on purpose.
 - The mascot appears only on the Team page ("You?" tile), in the Amber palette. It changes costume by
   date (Halloween, Christmas); the dates are in `src/components/Mascot.astro`.
+- Footer: wordmark, department, university, and "© <year> Constructive Machines Lab". No room or lab
+  email.
 - Publications: full list, grouped by year. No separate theses or workshop-abstract sections.
 - Nothing hugs the left edge with empty space beside it. Pages that are mostly running text (Home
   below the banner, Join) use the centred reading column, `container narrow`. On the Team page the

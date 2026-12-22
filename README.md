@@ -15,7 +15,7 @@ Everything you normally change is a text file in `src/data/` or an image in `src
 | Lab gathering photos | `src/data/gallery.yaml`      |
 | Courses             | `src/data/courses.yaml`       |
 | Open positions      | `src/data/openings.yaml`      |
-| Tagline, address    | `src/data/site.yaml`          |
+| Tagline, department | `src/data/site.yaml`          |
 
 Step-by-step recipes and the rules are in [AGENTS.md](AGENTS.md). Read it once before your first edit.
 If you use an AI coding agent (Claude Code and others), it reads the same file.

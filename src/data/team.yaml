@@ -7,7 +7,8 @@
 #   role      one of: Principal Investigator, Postdoctoral Researcher, PhD Student,
 #             Master's Student, Research Engineer, Research Assistant,
 #             Visiting Researcher, Undergraduate Researcher
-#   note      optional short line, e.g. "2027 – Present"
+#   note      optional short line, e.g. "Asst. Prof., NUS CEE". No years for current members.
+#   coAdvisor optional, for a co-supervised student: name, and url for their page
 #   photo     optional file name in src/assets/team/ (square, at least 500 px)
 #   email, website, linkedin   optional: an icon appears only for the ones given
 #   alumni    optional, true moves the person to the alumni list
@@ -20,11 +21,34 @@
   email: "huang@hey.com"
   website: "https://yijiangh.github.io/"
 
+- id: jiamin-shi
+  name: "Jiamin Shi"
+  role: "Postdoctoral Researcher"
+
+- id: yee-hsien-quek
+  name: "Yee Hsien Quek"
+  role: "PhD Student"
+  note: "AGS"
+  coAdvisor:
+    name: "Haiyue Zhu"
+    url: "https://h-y-zhu.github.io/"
+
+- id: huang-su
+  name: "Huang Su"
+  role: "Research Assistant"
+
+- id: yael-fassbind
+  name: "Yael Fassbind"
+  role: "Research Assistant"
+
+- id: jakob-genhart
+  name: "Jakob Genhart"
+  role: "Research Assistant"
+
 # Template for the next member: remove the "# " in front of each line and fill it in.
 # - id: firstname-lastname
 #   name: "Firstname Lastname"
 #   role: "PhD Student"
-#   note: "2027 – Present"
 #   photo: firstname-lastname.jpg
 #   email: "name@u.nus.edu"
 #   website: "https://example.org/"

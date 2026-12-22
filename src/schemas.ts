@@ -52,11 +52,15 @@ const publication = z.strictObject({
   links: z.array(link).max(8).default([]),
 });
 
-const member = z.strictObject({
+const YEAR = /\b(19|20)\d\d\b/;
+
+const member = z
+  .strictObject({
   id,
   name: text(80),
   role: z.enum(ROLES),
   note: text(60).optional(),
+  coAdvisor: z.strictObject({ name: text(60), url: webUrl.optional() }).optional(),
   photo: imageFile.optional(),
   email: z.email('must be an email address').optional(),
   website: webUrl.optional(),
@@ -64,7 +68,12 @@ const member = z.strictObject({
     .refine((u) => /^https:\/\/([a-z]+\.)?linkedin\.com\//.test(u), 'must be a linkedin.com profile address')
     .optional(),
   alumni: z.boolean().default(false),
-});
+  })
+  // Current members are shown without years (the PI's choice); alumni notes may say "PhD 2031, now at …".
+  .refine((m) => m.alumni || !YEAR.test(m.note ?? ''), {
+    path: ['note'],
+    message: 'no years for current members: leave the start year out',
+  });
 
 const news = z.strictObject({
   id,
@@ -107,8 +116,6 @@ const site = z.strictObject({
   description: text(200),
   department: text(160),
   university: text(80),
-  address: text(120).optional(),
-  email: z.email('must be an email address').optional(),
   scholarUrl: webUrl.optional(),
   applyEmail: z.email('must be an email address'),
   researchStatementUrl: webUrl.optional(),
