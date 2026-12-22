@@ -1,6 +1,6 @@
 ---
 // Join page: one card per open position from src/data/openings.yaml.
-// Each card leads to its Google Form and states the follow-up email's subject line.
+// Each card names the email subject line; its button opens an email with that subject filled in.
 import { openings, site } from '../lib/data.ts';
 
 const mailto = (subject: string) => `mailto:${site.applyEmail}?subject=${encodeURIComponent(subject)}`;
@@ -14,15 +14,13 @@ const mailto = (subject: string) => `mailto:${site.applyEmail}?subject=${encodeU
       <article>
         <span class="type">{o.type}</span>
         <h2>{o.title}</h2>
-        <p>{o.summary}</p>
-        <a class="apply" href={o.formUrl}>
-          {o.applyLabel}
+        <small>
+          Subject line: <strong>“{o.emailSubject}”</strong>
+        </small>
+        <a class="apply" href={mailto(o.emailSubject)}>
+          Apply by email
           <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M4.5 13.5 L13.5 4.5 M6.5 4.5 H13.5 V11.5" /></svg>
         </a>
-        <small>
-          After applying, email <a href={mailto(o.emailSubject)}>{site.applyEmail}</a> with the subject line
-          <strong>“{o.emailSubject}”</strong>.
-        </small>
       </article>
     ))}
   </div>
@@ -31,12 +29,12 @@ const mailto = (subject: string) => `mailto:${site.applyEmail}?subject=${encodeU
 <style>
   .openings {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 20px;
   }
   article {
     min-width: 0;
-    padding: 28px;
+    padding: 24px;
     border: 1px solid var(--line);
     border-radius: var(--radius-l);
     background: var(--surface);
@@ -54,24 +52,28 @@ const mailto = (subject: string) => `mailto:${site.applyEmail}?subject=${encodeU
     color: var(--ink-3);
   }
   h2 {
+    flex: 1 1 auto;
     font-size: var(--text-h3);
     line-height: 1.2;
     font-weight: 700;
     letter-spacing: -0.01em;
   }
-  p {
-    flex: 1 1 auto;
-    font-size: var(--text-base);
-    line-height: 1.55;
+  small {
+    font-size: var(--text-meta);
+    line-height: 1.5;
     color: var(--ink-2);
+  }
+  small strong {
+    color: var(--ink);
+    font-weight: 600;
   }
   .apply {
     display: inline-flex;
     align-items: center;
     gap: 12px;
     min-height: 52px;
-    margin-top: 8px;
-    padding: 0 24px;
+    margin-top: 4px;
+    padding: 0 22px;
     border-radius: 999px;
     background: var(--ink);
     color: var(--surface);
@@ -90,15 +92,6 @@ const mailto = (subject: string) => `mailto:${site.applyEmail}?subject=${encodeU
     stroke-width: 1.7;
     stroke-linecap: round;
     stroke-linejoin: round;
-  }
-  small {
-    font-size: var(--text-meta);
-    line-height: 1.5;
-    color: var(--ink-2);
-  }
-  small strong {
-    color: var(--ink);
-    font-weight: 600;
   }
   .none {
     font-size: var(--text-ui);

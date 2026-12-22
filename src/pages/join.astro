@@ -5,16 +5,16 @@ import Page from '../layouts/Page.astro';
 import Prose from '../components/Prose.astro';
 import SectionLabel from '../components/SectionLabel.astro';
 import OpeningCards from '../components/OpeningCards.astro';
-import { openings, site } from '../lib/data.ts';
+import { site } from '../lib/data.ts';
 ---
 
-<Page title="Join" current="join" description={`Open PhD and postdoctoral positions at the ${site.name}.`}>
+<Page title="Join" current="join" description={`Open PhD, postdoctoral and research staff positions at the ${site.name}.`}>
   <section class="container narrow page">
     <h1 class="page-title">Join the lab</h1>
     <Prose>
       <p>
-        We are recruiting multiple fully funded PhD students and Postdoctoral Researchers to join our new lab to
-        advance robotic and design intelligence for automated construction, starting in January 2027 at the
+        We are recruiting multiple fully funded PhD students and Postdoctoral Researchers, as well as Research
+        Assistants and Engineers, to join our new lab to advance robotic and design intelligence for automated construction, starting in January 2027 at the
         <a href="https://cde.nus.edu.sg/cee/">Department of Civil and Environmental Engineering</a> at the
         <a href="https://www.nus.edu.sg/">National University of Singapore</a>.
       </p>
@@ -32,29 +32,20 @@ import { openings, site } from '../lib/data.ts';
     <SectionLabel spaced>How to apply</SectionLabel>
     <Prose>
       <p>
-        If you are excited about the research directions and would like to join the group, please apply in two steps.
+        If you are excited about the research directions and would like to join the group, please send an email to
+        <a href={`mailto:${site.applyEmail}`}>{site.applyEmail}</a> with the subject line shown for your position above,
+        and the following materials:
       </p>
-      <ol>
+      <ul>
+        <li>Your CV, including selected publications (if any).</li>
         <li>
-          <strong>Fill in the application form</strong> for your position, using the buttons above. It asks for:
-          <ul>
-            <li>
-              A brief statement of research interests and career goals. Specifically, please indicate why you think
-              you are a good fit for the group and which research directions excite you the most.
-            </li>
-            <li>Contact information of 2–3 references.</li>
-          </ul>
+          A brief statement of research interests and career goals. Specifically, please indicate why you think you
+          are a good fit for the group and which research directions excite you the most.
         </li>
-        <li>
-          <strong>Send an email</strong> to <a href={`mailto:${site.applyEmail}`}>{site.applyEmail}</a> with the subject line
-          {openings.map((o, i) => (<>{i > 0 && ' or '}<strong>“{o.emailSubject}”</strong></>))}, and attach as PDF files:
-          <ul>
-            <li>Your CV, including selected publications (if any).</li>
-            <li>Transcripts of your previous degrees (unofficial is fine).</li>
-            <li>Portfolio of previous projects (if any).</li>
-          </ul>
-        </li>
-      </ol>
+        <li>Transcripts of your previous degrees (unofficial is fine).</li>
+        <li>Portfolio of previous projects (if any).</li>
+        <li>Contact information of 2–3 references.</li>
+      </ul>
       <p class="fine">
         Please note that due to the large volume of requests, we can only respond to applicants who are considered for
         interviews.

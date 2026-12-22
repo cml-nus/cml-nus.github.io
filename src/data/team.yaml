@@ -4,7 +4,7 @@
 # Fields:
 #   id        lowercase-with-hyphens, unique
 #   name      full name as the person wants it shown
-#   role      one of: Principal Investigator, Postdoctoral Researcher, PhD Student,
+#   role      one of: Director, Postdoctoral Researcher, PhD Student,
 #             Master's Student, Research Engineer, Research Assistant,
 #             Visiting Researcher, Undergraduate Researcher
 #   note      optional short line, e.g. "Asst. Prof., NUS CEE". No years for current members.
@@ -15,7 +15,7 @@
 
 - id: yijiang-huang
   name: "Yijiang Huang"
-  role: "Principal Investigator"
+  role: "Director"
   note: "Asst. Prof., NUS CEE"
   photo: yijiang-huang.jpg
   email: "huang@hey.com"

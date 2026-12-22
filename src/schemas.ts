@@ -27,7 +27,7 @@ const imageFile = z
   );
 
 export const ROLES = [
-  'Principal Investigator',
+  'Director',
   'Postdoctoral Researcher',
   'PhD Student',
   "Master's Student",
@@ -104,10 +104,7 @@ const opening = z.strictObject({
   id,
   type: text(60),
   title: text(80),
-  summary: text(300),
-  applyLabel: text(40),
-  formUrl: webUrl.refine((u) => /^https:\/\/(docs\.google\.com\/forms\/|forms\.gle\/)/.test(u), 'must be a Google Forms address'),
-  emailSubject: text(80),
+  emailSubject: text(60),
 });
 
 const site = z.strictObject({

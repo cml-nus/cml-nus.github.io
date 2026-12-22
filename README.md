@@ -41,7 +41,6 @@ Requires Node.js 22.23 or newer (24 recommended).
 - `src/styles/tokens.css`: every colour, font and size. Nothing else may define them.
 - `src/components/`, `src/layouts/`, `src/pages/`: the design. Changes here need the PI's review.
 - `scripts/`: the checks behind `npm run check`.
-- `tools/application-forms.gs`: Google Apps Script that defines the questions of the two application forms.
 - `.github/workflows/`: `check.yml` runs on pull requests, `deploy.yml` publishes `main`.
 
 ## Address

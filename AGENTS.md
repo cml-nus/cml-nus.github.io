@@ -84,11 +84,10 @@ The "Lab life" gallery on the Team page appears once the list has at least one p
 
 ### Open or close a position
 
-Each card on the Join page is one entry in `src/data/openings.yaml`: `type` (the small label), `title`,
-`summary`, `applyLabel` (button text), `formUrl` (its Google Form) and `emailSubject` (the subject line
-applicants must use for the follow-up email, which goes to `applyEmail` in `site.yaml`).
-Remove the entry when the position is filled. The forms' questions are defined in
-`tools/application-forms.gs`; change them there and re-run that script rather than editing a form by hand.
+Each card on the Join page is one entry in `src/data/openings.yaml`: `type` (the small label), `title`
+and `emailSubject` (the subject line applicants use; their email goes to `applyEmail` in `site.yaml`).
+The card's "Apply by email" button opens an email with that subject filled in. No descriptions on the
+cards. Remove the entry when the position is filled.
 
 ### Courses
 
@@ -118,9 +117,9 @@ These were chosen by the PI. Do not "improve" them without being asked.
   newest first). The PI decides which papers are featured.
 - Header: animated lattice logo, wordmark, then the NUS logo in black and white, then the menu.
   On the home page the header logo stays still because the banner logo is animating.
-- Join page: introduction, one card per open position (label, title, summary, Apply button to a Google
-  Form, and the follow-up email's subject line), then "How to apply" in two steps: the form, then an
-  email with attachments. The "Lab life" gallery on the Team page is half the page width on purpose.
+- Join page: introduction, one card per open position (label, title, subject line, "Apply by email"
+  button; no description), then "How to apply": one email with the listed materials. No application
+  forms for now: the PI wants to think them over before any go live. The "Lab life" gallery on the Team page is half the page width on purpose.
 - The mascot appears only on the Team page ("You?" tile), in the Amber palette. It changes costume by
   date (Halloween, Christmas); the dates are in `src/components/Mascot.astro`.
 - Footer: wordmark, department, university, and "© <year> Constructive Machines Lab". No room or lab
