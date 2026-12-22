@@ -3,6 +3,30 @@
 # featured: true puts a paper on the home page under "Latest research" (at most three are shown).
 # How to add one: see AGENTS.md, section "Add a publication".
 
+- id: hartmann2026wrap
+  year: 2026
+  title: "WRAP: Fixtureless Wrench-aware Multi-Robot Assembly Planning"
+  authors: ["Valentin N. Hartmann", "Huang Su", "Yijiang Huang", "Stelian Coros"]
+  venue: "arXiv 2609.29407"
+  image: hartmann2026wrap.jpg
+  imageAlt: "Overview of the planning pipeline, from task and motion planning to execution on a dual-arm robot"
+  links:
+    - { label: "Project Page", url: "https://vhartmann.com/wrap" }
+    - { label: "PDF", url: "https://arxiv.org/pdf/2609.29407" }
+    - { label: "Code", url: "https://github.com/vhartman/fixtureless-assembly" }
+    - { label: "Video", url: "https://youtu.be/SIvx3tkyab0" }
+
+- id: fassbind2026polimop
+  year: 2026
+  title: "PoliMop: Policy-in-the-Loop Motion Planning in 3D Spaces for Mobile Robots"
+  authors: ["Yael Fassbind", "Valentin N. Hartmann", "Huang Su", "Yijiang Huang", "Stelian Coros"]
+  venue: "Preprint"
+  image: fassbind2026polimop.jpg
+  imageAlt: "A quadruped, a humanoid and a wheeled robot following planned paths through a passage, a staircase and a multilevel scaffold"
+  links:
+    - { label: "Project Page", url: "https://ariael21.github.io/polimop.html" }
+    - { label: "Video", url: "https://ariael21.github.io/PoliMop.mp4" }
+
 - id: leung2026scaffolding
   year: 2026
   featured: true
