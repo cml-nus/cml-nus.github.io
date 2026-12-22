@@ -9,7 +9,7 @@
   authors: ["Valentin N. Hartmann", "Huang Su", "Yijiang Huang", "Stelian Coros"]
   venue: "arXiv 2609.29407"
   image: hartmann2026wrap.jpg
-  imageAlt: "Overview of the planning pipeline, from task and motion planning to execution on a dual-arm robot"
+  imageAlt: "A dual-arm robot holding parts together in mid-air without fixtures"
   links:
     - { label: "Project Page", url: "https://vhartmann.com/wrap" }
     - { label: "PDF", url: "https://arxiv.org/pdf/2609.29407" }
