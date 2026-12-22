@@ -122,6 +122,9 @@ These were chosen by the PI. Do not "improve" them without being asked.
 - The mascot appears only on the Team page ("You?" tile), in the Amber palette. It changes costume by
   date (Halloween, Christmas); the dates are in `src/components/Mascot.astro`.
 - Publications: full list, grouped by year. No separate theses or workshop-abstract sections.
+- Nothing hugs the left edge with empty space beside it. Pages that are mostly running text (Home
+  below the banner, Join) use the centred reading column, `container narrow`. On the Team page the
+  member tiles and the gallery are centred.
 - Team members get icon links for email, personal website and LinkedIn, only where they have one.
 - Animations respect the visitor's reduced-motion setting. Keep that when adding any motion.
 - Click targets are at least 44 px. Text contrast is at least 4.5:1.

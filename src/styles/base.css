@@ -49,6 +49,10 @@ p {
   padding-left: var(--page-pad);
   padding-right: var(--page-pad);
 }
+/* The same column at reading width, still centred: for pages that are mostly running text */
+.container.narrow {
+  max-width: calc(var(--prose-max) + 2 * var(--page-pad));
+}
 
 /* Standard page body: title on top, content below */
 .page {

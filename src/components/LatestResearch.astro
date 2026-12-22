@@ -9,7 +9,7 @@ const hasEqual = latestPapers.some((p) => p.authors.some((a) => a.endsWith('*'))
 ---
 
 {latestPapers.length > 0 && (
-  <section class="container latest">
+  <section class="container narrow latest">
     <h2>Latest research</h2>
     <div class="papers">
       {latestPapers.map((paper) => <PublicationItem paper={paper} />)}
